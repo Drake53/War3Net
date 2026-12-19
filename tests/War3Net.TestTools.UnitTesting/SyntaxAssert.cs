@@ -216,7 +216,7 @@
         public static void ExpressionThrowsException(string expression)
         {
             var message = new BoxedString();
-            Assert.ThrowsExactly<ParseException>(() => message.String = GetExpressionDisplayString(JassSyntaxFactory.ParseExpression(expression)), "\r\n{0}", message);
+            Assert.ThrowsExactly<ParseException>(() => message.String = GetExpressionDisplayString(JassSyntaxFactory.ParseExpression(expression)), _ => $"\r\n{message}");
         }
 
         private static string GetExpressionDisplayString(JassExpressionSyntax? expression)
