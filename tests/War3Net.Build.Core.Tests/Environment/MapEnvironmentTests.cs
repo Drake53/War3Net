@@ -38,21 +38,32 @@
         [DynamicTestData(TestDataFileType.MapEnvironment)]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<MapEnvironment>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapEnvironment,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.MapEnvironment)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<MapEnvironment>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapEnvironment,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.MapEnvironment)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<MapEnvironment>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapEnvironment,
+                BinaryWriterExtensions.Write,
+                true);
         }
 
         [TestMethod]

@@ -7,21 +7,32 @@
         [DynamicTestData(TestDataFileType.DestructableObjectData)]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<DestructableObjectData>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadDestructableObjectData,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.DestructableObjectData)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<DestructableObjectData>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadDestructableObjectData,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.DestructableObjectData)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<DestructableObjectData>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadDestructableObjectData,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }

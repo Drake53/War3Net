@@ -7,21 +7,32 @@
         [DynamicTestData(TestDataFileType.MapSounds)]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<MapSounds>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapSounds,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.MapSounds)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<MapSounds>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapSounds,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.MapSounds)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<MapSounds>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapSounds,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }

@@ -45,7 +45,7 @@
             "Jurassic Park Survival EE v6.4.w3x/war3map.w3i")]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<MapInfo>.RunBinaryRWTest(filePath);
+            TestParseMapInfoInternal(filePath);
         }
 
         [TestMethod]
@@ -55,7 +55,11 @@
             "241070.w3x/war3map.w3i")]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<MapInfo>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapInfo,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
@@ -65,7 +69,11 @@
             "241070.w3x/war3map.w3i")]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<MapInfo>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapInfo,
+                BinaryWriterExtensions.Write,
+                true);
         }
 
         [TestMethod]
@@ -190,9 +198,10 @@
 
         private static void TestParseMapInfoInternal(string mapInfoFilePath)
         {
-            ParseTestHelper.RunBinaryRWTest(
+            SerializationTestHelper.RunBinaryRWTest(
                 mapInfoFilePath,
-                typeof(MapInfo));
+                BinaryReaderExtensions.ReadMapInfo,
+                BinaryWriterExtensions.Write);
         }
 
         private static IEnumerable<object[]> GetMapInfoDataFolder(string versionFolder)

@@ -7,21 +7,32 @@
         [DynamicTestData(TestDataFileType.MapCameras)]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<MapCameras>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapCameras,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.MapCameras)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<MapCameras>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapCameras,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.MapCameras)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<MapCameras>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapCameras,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }

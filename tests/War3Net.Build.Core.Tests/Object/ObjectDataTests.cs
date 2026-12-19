@@ -31,21 +31,32 @@
         [DynamicTestData(TestDataFileType.ObjectData)]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<ObjectData>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadObjectData,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.ObjectData)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<ObjectData>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadObjectData,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.ObjectData)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<ObjectData>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadObjectData,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }
