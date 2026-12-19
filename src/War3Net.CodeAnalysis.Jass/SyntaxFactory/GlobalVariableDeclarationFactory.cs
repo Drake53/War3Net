@@ -34,7 +34,7 @@
                     ParseIdentifierName(name)));
         }
 
-        public static JassGlobalVariableDeclarationSyntax GlobalVariableDeclaration(JassTypeSyntax type, JassIdentifierNameSyntax identifierName, JassEqualsValueClauseSyntax value)
+        public static JassGlobalVariableDeclarationSyntax GlobalVariableDeclaration(JassTypeSyntax type, JassIdentifierNameSyntax identifierName, JassEqualsValueClauseSyntax? value)
         {
             return new JassGlobalVariableDeclarationSyntax(
                 VariableDeclarator(
@@ -52,7 +52,7 @@
                     EqualsValueClause(value)));
         }
 
-        public static JassGlobalVariableDeclarationSyntax GlobalVariableDeclaration(JassTypeSyntax type, string name, JassEqualsValueClauseSyntax value)
+        public static JassGlobalVariableDeclarationSyntax GlobalVariableDeclaration(JassTypeSyntax type, string name, JassEqualsValueClauseSyntax? value)
         {
             return new JassGlobalVariableDeclarationSyntax(
                 VariableDeclarator(
@@ -70,7 +70,7 @@
                     EqualsValueClause(value)));
         }
 
-        public static JassGlobalVariableDeclarationSyntax GlobalVariableDeclaration(string type, JassIdentifierNameSyntax identifierName, JassEqualsValueClauseSyntax value)
+        public static JassGlobalVariableDeclarationSyntax GlobalVariableDeclaration(string type, JassIdentifierNameSyntax identifierName, JassEqualsValueClauseSyntax? value)
         {
             return new JassGlobalVariableDeclarationSyntax(
                 VariableDeclarator(
@@ -88,7 +88,7 @@
                     EqualsValueClause(value)));
         }
 
-        public static JassGlobalVariableDeclarationSyntax GlobalVariableDeclaration(string type, string name, JassEqualsValueClauseSyntax value)
+        public static JassGlobalVariableDeclarationSyntax GlobalVariableDeclaration(string type, string name, JassEqualsValueClauseSyntax? value)
         {
             return new JassGlobalVariableDeclarationSyntax(
                 VariableDeclarator(

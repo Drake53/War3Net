@@ -38,7 +38,7 @@
                 EqualsValueClause(value));
         }
 
-        public static JassSetStatementSyntax SetStatement(JassIdentifierNameSyntax identifierName, JassElementAccessClauseSyntax elementAccessClause, JassEqualsValueClauseSyntax value)
+        public static JassSetStatementSyntax SetStatement(JassIdentifierNameSyntax identifierName, JassElementAccessClauseSyntax? elementAccessClause, JassEqualsValueClauseSyntax value)
         {
             return new JassSetStatementSyntax(
                 Token(JassSyntaxKind.SetKeyword),
@@ -47,7 +47,7 @@
                 value);
         }
 
-        public static JassSetStatementSyntax SetStatement(JassIdentifierNameSyntax identifierName, JassElementAccessClauseSyntax elementAccessClause, JassExpressionSyntax value)
+        public static JassSetStatementSyntax SetStatement(JassIdentifierNameSyntax identifierName, JassElementAccessClauseSyntax? elementAccessClause, JassExpressionSyntax value)
         {
             return new JassSetStatementSyntax(
                 Token(JassSyntaxKind.SetKeyword),
@@ -74,7 +74,7 @@
                 EqualsValueClause(value));
         }
 
-        public static JassSetStatementSyntax SetStatement(string name, JassElementAccessClauseSyntax elementAccessClause, JassEqualsValueClauseSyntax value)
+        public static JassSetStatementSyntax SetStatement(string name, JassElementAccessClauseSyntax? elementAccessClause, JassEqualsValueClauseSyntax value)
         {
             return new JassSetStatementSyntax(
                 Token(JassSyntaxKind.SetKeyword),
@@ -83,7 +83,7 @@
                 value);
         }
 
-        public static JassSetStatementSyntax SetStatement(string name, JassElementAccessClauseSyntax elementAccessClause, JassExpressionSyntax value)
+        public static JassSetStatementSyntax SetStatement(string name, JassElementAccessClauseSyntax? elementAccessClause, JassExpressionSyntax value)
         {
             return new JassSetStatementSyntax(
                 Token(JassSyntaxKind.SetKeyword),
