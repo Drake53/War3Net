@@ -21,7 +21,7 @@
             }
             else
             {
-                Assert.ThrowsException<FileNotFoundException>(() =>
+                Assert.ThrowsExactly<FileNotFoundException>(() =>
                 {
                     using var file = MpqFile.OpenRead(path);
                 });
