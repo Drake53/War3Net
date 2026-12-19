@@ -4,7 +4,7 @@
 
 War3Net.CodeAnalysis is a library providing helper methods and extension methods for [Pidgin](https://github.com/benjamin-hodgson/Pidgin) parsers, along with utility classes for code generation. It simplifies the creation of complex recursive parsers for domain-specific languages and provides tools for generating properly formatted source code output. It is part of the [War3Net](https://github.com/Drake53/War3Net) modding library.
 
-## Key features
+## Key Features
 
 * Parse separated lists (e.g., comma-separated arguments) while preserving separator tokens
 * Parse if/elseif/else/endif block structures with trivia preservation
@@ -112,7 +112,7 @@ The main types provided by this library are:
 * [War3Net.CodeAnalysis.Transpilers](https://www.nuget.org/packages/War3Net.CodeAnalysis.Transpilers) - Transpile JASS to C# or Lua
 * [War3Net.Build](https://www.nuget.org/packages/War3Net.Build) - Generate JASS map scripts and compile maps
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.CodeAnalysis is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 

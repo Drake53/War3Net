@@ -4,7 +4,7 @@
 
 War3Net.Common provides shared utilities for the [War3Net](https://github.com/Drake53/War3Net) modding library. It contains extension methods, encoding providers, and type conversion utilities commonly used when working with Warcraft III binary file formats.
 
-## Key features
+## Key Features
 
 * Extension methods for `BinaryReader` and `BinaryWriter` to handle Warcraft III-specific data types
 * Rawcode conversion between 4-character strings and 32-bit integers
@@ -96,7 +96,7 @@ The main types provided by this library are:
 * [War3Net.IO.Mpq](https://www.nuget.org/packages/War3Net.IO.Mpq) - Read and write MPQ archives
 * [War3Net.IO.Slk](https://www.nuget.org/packages/War3Net.IO.Slk) - Read and write SLK files
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.Common is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 

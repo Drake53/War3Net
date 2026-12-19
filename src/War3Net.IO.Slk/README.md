@@ -4,7 +4,7 @@
 
 War3Net.IO.Slk is a .NET library for reading and writing SLK (Symbolic Link/SYLK) files, a spreadsheet format used by Warcraft III to store game data such as unit properties, abilities, and UI configuration. It is part of the [War3Net](https://github.com/Drake53/War3Net) modding library.
 
-## Key features
+## Key Features
 
 * Parse SLK files into in-memory table structures
 * Serialize tables back to SLK format
@@ -105,7 +105,7 @@ The main types provided by this library are:
 * [War3Net.Build.Core](https://www.nuget.org/packages/War3Net.Build.Core) - Parsers and serializers for war3map files
 * [War3Net.IO.Mpq](https://www.nuget.org/packages/War3Net.IO.Mpq) - Read and write MPQ archives
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.IO.Slk is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 

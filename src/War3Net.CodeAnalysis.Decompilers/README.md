@@ -4,7 +4,7 @@
 
 War3Net.CodeAnalysis.Decompilers is a library for regenerating Warcraft III map data files from JASS scripts. It parses the JASS script from a map and extracts structured map data that can be used to reconstruct or analyze map components. It is part of the [War3Net](https://github.com/Drake53/War3Net) modding library.
 
-## Key features
+## Key Features
 
 * Decompile GUI triggers and variables from JASS initialization functions
 * Extract sound definitions with full audio properties (looping, 3D sound, fade rates, volume, pitch)
@@ -125,7 +125,7 @@ The main types provided by this library are:
 * [War3Net.CodeAnalysis.Jass](https://www.nuget.org/packages/War3Net.CodeAnalysis.Jass) - Parse and render JASS source files
 * [War3Net.IO.Mpq](https://www.nuget.org/packages/War3Net.IO.Mpq) - Read and write MPQ archives
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.CodeAnalysis.Decompilers is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 
