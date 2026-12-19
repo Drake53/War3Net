@@ -3,7 +3,7 @@
     public partial class MapScriptBuilderTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestDataInitRandomGroups), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestDataInitRandomGroups))]
         public void TestBodyInitRandomGroups(MapScriptBuilderTestData testData)
         {
             AssertFunctionGeneratedCorrectly(
@@ -13,7 +13,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestConditionInitRandomGroups(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.ContainsKey(MapScriptBuilder.GeneratedFunctionName.InitRandomGroups);

@@ -56,7 +56,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetDefaultEnvironmentFiles), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetDefaultEnvironmentFiles))]
         public void TestDefaultTileset(string environmentFilePath)
         {
             using var fileStream = File.OpenRead(environmentFilePath);

@@ -3,7 +3,7 @@
     public partial class MapScriptBuilderTests
     {
         [FlakyTestMethod]
-        [DynamicData(nameof(GetTestDataInitSounds), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestDataInitSounds))]
         public void TestBodyInitSounds(MapScriptBuilderTestData testData)
         {
             AssertFunctionGeneratedCorrectly(
@@ -13,7 +13,7 @@
         }
 
         [FlakyTestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestConditionInitSounds(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.ContainsKey(MapScriptBuilder.GeneratedFunctionName.InitSounds);

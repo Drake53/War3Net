@@ -26,7 +26,7 @@
 
 #if false
         [TestMethod]
-        [DynamicData(nameof(GetMapPreviewIconsMapFolders), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapPreviewIconsMapFolders))]
         public void TestGenerateMapPreviewIcons(string mapFolder)
         {
             var map = Map.Open(mapFolder);

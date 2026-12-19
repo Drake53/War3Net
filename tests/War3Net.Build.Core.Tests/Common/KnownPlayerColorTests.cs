@@ -4,7 +4,7 @@
     public class KnownPlayerColorTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestKnownPlayerColor(Color color, KnownPlayerColor playerColor)
         {
             Assert.IsTrue(color.TryGetKnownPlayerColor(out var actualPlayerColor));

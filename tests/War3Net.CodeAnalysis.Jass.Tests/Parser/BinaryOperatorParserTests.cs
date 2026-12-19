@@ -4,7 +4,7 @@
     public class BinaryOperatorParserTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetValidOperators), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetValidOperators))]
         public void TestValidOperators(string binaryOperator, JassSyntaxKind expected)
         {
             Assert.IsTrue(JassSyntaxFactory.TryParseBinaryOperator(binaryOperator, out var actual));
@@ -12,7 +12,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetInvalidOperators), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetInvalidOperators))]
         public void TestInvalidOperators(string binaryOperator)
         {
             Assert.IsFalse(JassSyntaxFactory.TryParseBinaryOperator(binaryOperator, out _));

@@ -4,7 +4,7 @@
     public sealed class BinaryWriterExtensionsTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestWriteStrings), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestWriteStrings))]
         public void TestWriteString(string? s, Type? expectedExceptionType = null)
         {
             using var memoryStream = new MemoryStream();

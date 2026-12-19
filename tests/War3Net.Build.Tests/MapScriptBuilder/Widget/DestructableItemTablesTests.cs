@@ -3,7 +3,7 @@
     public partial class MapScriptBuilderTests
     {
         [FlakyTestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestConditionDestructableItemTables(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.ContainsKey("DestructableItemTables");

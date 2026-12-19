@@ -4,7 +4,7 @@
     public class GameBuildsProviderTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetMappings), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMappings))]
         public void TestVersionAndEditorVersionMatch(Version version, EditorVersion? editorVersion)
         {
             Assert.IsNotNull(editorVersion);

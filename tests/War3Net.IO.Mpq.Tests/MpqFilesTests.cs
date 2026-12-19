@@ -4,7 +4,7 @@
     public class MpqFilesTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestGetMpqFiles(string mpqFilePath)
         {
             Assert.IsTrue(TestDataProvider.IsArchiveFile(mpqFilePath, out _));

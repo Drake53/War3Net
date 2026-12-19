@@ -6,7 +6,7 @@
         private const MapFiles FilesToOpen = MapFiles.Info | MapFiles.Environment | MapFiles.Units | MapFiles.PreviewIcons;
 
         [FlakyTestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestCreateMapPreviewIcons(string mapFilePath)
         {
             var map = Map.Open(mapFilePath, FilesToOpen);

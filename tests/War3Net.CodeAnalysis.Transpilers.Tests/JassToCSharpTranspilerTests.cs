@@ -4,7 +4,7 @@
     public class JassToCSharpTranspilerTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTranspilationFilePaths), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTranspilationFilePaths))]
         public void TestTranspileToCSharp(string inputJassFilePath, string expectedCSharpFilePath)
         {
             using var fileStream = File.OpenRead(inputJassFilePath);

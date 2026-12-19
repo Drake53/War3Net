@@ -4,7 +4,7 @@
     public sealed class BinaryReaderExtensionsTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestReadStrings), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestReadStrings))]
         public void TestReadString(string? s)
         {
             using var memoryStream = new MemoryStream();
@@ -24,7 +24,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestReadInt24s), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestReadInt24s))]
         public void TestReadInt24(byte[] bytes, int expected)
         {
             using var memoryStream = new MemoryStream();

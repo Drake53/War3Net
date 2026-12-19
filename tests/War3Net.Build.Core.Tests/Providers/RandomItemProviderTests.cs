@@ -4,7 +4,7 @@
     public class RandomItemProviderTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetRandomItems), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetRandomItems))]
         public void TestGetRandomItemTypeCode(string expectedRawcode, ItemClass itemClass, int level)
         {
             var actualTypeCode = RandomItemProvider.GetRandomItemTypeCode(itemClass, level);
