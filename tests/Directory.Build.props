@@ -7,6 +7,7 @@
     <IsPackable>false</IsPackable>
     <DefineConstants Condition="'$(ENABLE_FLAKY_TESTS)' == 'true'">$(DefineConstants);ENABLE_FLAKY_TESTS</DefineConstants>
     <DefineConstants Condition="'$(ENABLE_ONLINE_TESTS)' == 'true'">$(DefineConstants);ENABLE_ONLINE_TESTS</DefineConstants>
+    <NoWarn Condition="'$(ENABLE_FLAKY_TESTS)' != 'true' Or '$(ENABLE_ONLINE_TESTS)' != 'true'">$(NoWarn);MSTEST0018</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
