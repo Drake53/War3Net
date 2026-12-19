@@ -9,21 +9,32 @@
             "Warcraft 3 TFT-TFT multi-TFT 1.31.0.12071 multi-(8)GoldRush.w3x/war3map.wct")]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<MapCustomTextTriggers>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapCustomTextTriggers,
+                BinaryWriterExtensions.Write);
         }
 
         [FlakyTestMethod]
         [DynamicTestData(TestDataFileType.MapCustomTextTriggers)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<MapCustomTextTriggers>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapCustomTextTriggers,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [FlakyTestMethod]
         [DynamicTestData(TestDataFileType.MapCustomTextTriggers)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<MapCustomTextTriggers>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapCustomTextTriggers,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }

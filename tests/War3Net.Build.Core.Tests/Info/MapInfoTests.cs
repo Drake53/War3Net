@@ -45,7 +45,7 @@
             "Jurassic Park Survival EE v6.4.w3x/war3map.w3i")]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<MapInfo>.RunBinaryRWTest(filePath);
+            TestParseMapInfoInternal(filePath);
         }
 
         [TestMethod]
@@ -55,7 +55,11 @@
             "241070.w3x/war3map.w3i")]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<MapInfo>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapInfo,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
@@ -65,67 +69,71 @@
             "241070.w3x/war3map.w3i")]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<MapInfo>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapInfo,
+                BinaryWriterExtensions.Write,
+                true);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataV8), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataV8))]
         public void TestParseMapInfoV8(string mapInfoFilePath)
         {
             TestParseMapInfoInternal(mapInfoFilePath);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataV10), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataV10))]
         public void TestParseMapInfoV10(string mapInfoFilePath)
         {
             TestParseMapInfoInternal(mapInfoFilePath);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataV11), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataV11))]
         public void TestParseMapInfoV11(string mapInfoFilePath)
         {
             TestParseMapInfoInternal(mapInfoFilePath);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataV15), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataV15))]
         public void TestParseMapInfoV15(string mapInfoFilePath)
         {
             TestParseMapInfoInternal(mapInfoFilePath);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataV23), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataV23))]
         public void TestParseMapInfoV23(string mapInfoFilePath)
         {
             TestParseMapInfoInternal(mapInfoFilePath);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataV24), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataV24))]
         public void TestParseMapInfoV24(string mapInfoFilePath)
         {
             TestParseMapInfoInternal(mapInfoFilePath);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataV26), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataV26))]
         public void TestParseMapInfoV26(string mapInfoFilePath)
         {
             TestParseMapInfoInternal(mapInfoFilePath);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataV27), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataV27))]
         public void TestParseMapInfoV27(string mapInfoFilePath)
         {
             TestParseMapInfoInternal(mapInfoFilePath);
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetMapInfoDataGameDataSet), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapInfoDataGameDataSet))]
         public void TestGameDataSet(string mapInfoFilePath, GameDataSet expectedDataSet)
         {
             using var mapInfoStream = File.OpenRead(mapInfoFilePath);
@@ -136,7 +144,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetReforgedMapInfoData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetReforgedMapInfoData))]
         public void TestParseReforgedMapInfo(string mapInfoFilePath, bool expectCustomAbilitySkin, bool expectAccurateProbabilityForCalculations, SupportedModes expectSupportedModes, bool expectGameDataVersionTft)
         {
             using var mapInfoStream = File.OpenRead(mapInfoFilePath);
@@ -190,9 +198,10 @@
 
         private static void TestParseMapInfoInternal(string mapInfoFilePath)
         {
-            ParseTestHelper.RunBinaryRWTest(
+            SerializationTestHelper.RunBinaryRWTest(
                 mapInfoFilePath,
-                typeof(MapInfo));
+                BinaryReaderExtensions.ReadMapInfo,
+                BinaryWriterExtensions.Write);
         }
 
         private static IEnumerable<object[]> GetMapInfoDataFolder(string versionFolder)

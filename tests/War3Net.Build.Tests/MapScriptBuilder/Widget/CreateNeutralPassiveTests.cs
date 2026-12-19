@@ -3,7 +3,7 @@
     public partial class MapScriptBuilderTests
     {
         [FlakyTestMethod]
-        [DynamicData(nameof(GetTestDataCreateNeutralPassive), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestDataCreateNeutralPassive))]
         public void TestBodyCreateNeutralPassive(MapScriptBuilderTestData testData)
         {
             AssertFunctionGeneratedCorrectly(
@@ -13,7 +13,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestConditionCreateNeutralPassive(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.ContainsKey(MapScriptBuilder.GeneratedFunctionName.CreateNeutralPassive);

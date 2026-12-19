@@ -10,7 +10,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestParseTriggerData(string triggerDataPath)
         {
             var triggerDataText = File.ReadAllText(triggerDataPath);

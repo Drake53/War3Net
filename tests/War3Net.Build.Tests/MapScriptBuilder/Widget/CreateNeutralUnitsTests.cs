@@ -3,7 +3,7 @@
     public partial class MapScriptBuilderTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestDataCreateNeutralUnits), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestDataCreateNeutralUnits))]
         public void TestBodyCreateNeutralUnits(MapScriptBuilderTestData testData)
         {
             AssertFunctionGeneratedCorrectly(
@@ -13,7 +13,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestConditionCreateNeutralUnits(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.ContainsKey(MapScriptBuilder.GeneratedFunctionName.CreateNeutralUnits);

@@ -5,7 +5,7 @@
     {
 #if WINDOWS
         [TestMethod]
-        [DynamicData(nameof(GetBlpImageData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetBlpImageData))]
         public void TestGetBlpBitmapSource(string inputImagePath, string expectedImagePath, int mipMapLevel)
         {
             using (var fileStream = File.OpenRead(inputImagePath))

@@ -9,7 +9,7 @@
         private const uint FileEncryptionOffset = 10000;
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestCompressMpqStream(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -23,7 +23,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestEncryptMpqStream(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -40,7 +40,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestCompressAndEncryptMpqStream(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -60,7 +60,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestEncryptMpqStreamWithOffsetAdjustedKey(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -77,7 +77,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestCompressAndEncryptMpqStreamWithOffsetAdjustedKey(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -97,7 +97,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestCompressMpqStreamSingleUnit(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -112,7 +112,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestEncryptMpqStreamSingleUnit(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -129,7 +129,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestCompressAndEncryptMpqStreamSingleUnit(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -149,7 +149,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestEncryptMpqStreamSingleUnitWithOffsetAdjustedKey(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();
@@ -166,7 +166,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestData))]
         public void TestCompressAndEncryptMpqStreamSingleUnitWithOffsetAdjustedKey(int fileSize, bool randomizedInput)
         {
             var input = randomizedInput ? RandomNumberGenerator.GetBytes(fileSize) : Enumerable.Repeat(FixedInputByte, fileSize).ToArray();

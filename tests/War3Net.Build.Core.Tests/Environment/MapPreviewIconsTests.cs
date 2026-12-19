@@ -7,26 +7,37 @@
         [DynamicTestData(TestDataFileType.MapPreviewIcons)]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<MapPreviewIcons>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapPreviewIcons,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.MapPreviewIcons)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<MapPreviewIcons>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapPreviewIcons,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.MapPreviewIcons)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<MapPreviewIcons>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapPreviewIcons,
+                BinaryWriterExtensions.Write,
+                true);
         }
 
 #if false
         [TestMethod]
-        [DynamicData(nameof(GetMapPreviewIconsMapFolders), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetMapPreviewIconsMapFolders))]
         public void TestGenerateMapPreviewIcons(string mapFolder)
         {
             var map = Map.Open(mapFolder);

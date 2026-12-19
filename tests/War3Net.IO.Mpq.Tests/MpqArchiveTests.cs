@@ -49,7 +49,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestFilesAndFlags), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestFilesAndFlags))]
         public void TestStoreThenRetrieveFileWithFlags(string fileName, MpqFileFlags flags)
         {
             using var fileStream = File.OpenRead(fileName);
@@ -64,7 +64,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestFlags), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestFlags))]
         public void TestStoreThenRetrieveEmptyFileWithFlags(MpqFileFlags flags)
         {
             const string FileName = "someRandomFile.empty";
@@ -80,7 +80,7 @@
         }
 
         [FlakyTestMethod]
-        [DynamicData(nameof(GetTestArchivesAndSettings), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestArchivesAndSettings))]
         public void TestRecreateArchive(string inputArchivePath, bool loadListFile)
         {
             using var inputArchive = MpqArchive.Open(inputArchivePath, loadListFile);
@@ -208,7 +208,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetTestArchivesAttributes), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestArchivesAttributes))]
         public void TestAttributes(string archivePath)
         {
             using var archive = MpqArchive.Open(archivePath);
