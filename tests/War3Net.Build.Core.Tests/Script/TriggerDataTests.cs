@@ -4,7 +4,13 @@
     public class TriggerDataTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestData), DynamicDataSourceType.Method)]
+        public void TestParseEmbeddedTriggerData()
+        {
+            _ = TriggerData.Default;
+        }
+
+        [TestMethod]
+        [DynamicData(nameof(GetTestData))]
         public void TestParseTriggerData(string triggerDataPath)
         {
             var triggerDataText = File.ReadAllText(triggerDataPath);

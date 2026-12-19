@@ -5,12 +5,8 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(PACK)'!='true'">
+  <ItemGroup>
     <ProjectReference Include="..\..\src\War3Net.CodeAnalysis.Jass\War3Net.CodeAnalysis.Jass.csproj" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(PACK)'=='true'">
-    <PackageReference Include="War3Net.CodeAnalysis.Jass" />
   </ItemGroup>
 
 </Project>

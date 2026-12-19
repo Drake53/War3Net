@@ -5,14 +5,8 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(PACK)'!='true'">
+  <ItemGroup>
     <ProjectReference Include="..\..\src\War3Net.Modeling\War3Net.Modeling.csproj" />
-    <ProjectReference Include="..\..\submodules\FastMDX\FastMDX\FastMDX.csproj" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(PACK)'=='true'">
-    <PackageReference Include="War3Net.Modeling" />
-    <!-- TODO: PackageReference instead of ProjectReference -->
     <ProjectReference Include="..\..\submodules\FastMDX\FastMDX\FastMDX.csproj" />
   </ItemGroup>
 

@@ -7,21 +7,32 @@
         [DynamicTestData(TestDataFileType.CampaignInfo)]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<CampaignInfo>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadCampaignInfo,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.CampaignInfo)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<CampaignInfo>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadCampaignInfo,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.CampaignInfo)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<CampaignInfo>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadCampaignInfo,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }

@@ -4,7 +4,7 @@
 
 War3Net.Build.Core is a .NET library for parsing and serializing Warcraft III map and campaign files. It provides complete support for reading, modifying, and writing all war3map and war3campaign archive formats. It is part of the [War3Net](https://github.com/Drake53/War3Net) modding library.
 
-## Key features
+## Key Features
 
 * Parse and serialize all war3map file formats (environment, units, doodads, triggers, object data, etc.)
 * Parse and serialize war3campaign files
@@ -117,7 +117,7 @@ The main types provided by this library are:
 * [War3Net.IO.Mpq](https://www.nuget.org/packages/War3Net.IO.Mpq) - Read and write MPQ archives
 * [War3Net.IO.Slk](https://www.nuget.org/packages/War3Net.IO.Slk) - Parse SLK (data table) files
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.Build.Core is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 

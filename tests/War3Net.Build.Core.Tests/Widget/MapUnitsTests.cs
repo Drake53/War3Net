@@ -10,7 +10,10 @@
             "Units/war3mapUnits.doo")]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<MapUnits>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapUnits,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
@@ -20,7 +23,11 @@
             "Units/war3mapUnits.doo")]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<MapUnits>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapUnits,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
@@ -30,7 +37,11 @@
             "Units/war3mapUnits.doo")]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<MapUnits>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadMapUnits,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }

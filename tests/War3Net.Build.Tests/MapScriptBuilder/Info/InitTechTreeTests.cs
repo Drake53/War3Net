@@ -3,7 +3,7 @@
     public partial class MapScriptBuilderTests
     {
         [FlakyTestMethod]
-        [DynamicData(nameof(GetTestDataInitTechTree), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestDataInitTechTree))]
         public void TestBodyInitTechTree(MapScriptBuilderTestData testData)
         {
             AssertFunctionGeneratedCorrectly(
@@ -13,7 +13,7 @@
         }
 
         [FlakyTestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestConditionInitTechTree(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.ContainsKey(MapScriptBuilder.GeneratedFunctionName.InitTechTree);

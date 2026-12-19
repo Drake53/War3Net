@@ -1,0 +1,8 @@
+{
+    "dotnet.defaultSolution": "War3NetStable.slnf",
+    "files.associations": {
+        "*.globalconfig": "ini",
+        "TriggerData.txt": "ini",
+        "TriggerData_*.txt": "ini"
+    }
+}

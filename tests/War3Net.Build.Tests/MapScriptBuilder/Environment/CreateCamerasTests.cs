@@ -3,7 +3,7 @@ namespace War3Net.Build.Tests
     public partial class MapScriptBuilderTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestDataCreateCameras), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestDataCreateCameras))]
         public void TestBodyCreateCameras(MapScriptBuilderTestData testData)
         {
             AssertFunctionGeneratedCorrectly(
@@ -13,7 +13,7 @@ namespace War3Net.Build.Tests
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestConditionCreateCameras(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.ContainsKey(MapScriptBuilder.GeneratedFunctionName.CreateCameras);

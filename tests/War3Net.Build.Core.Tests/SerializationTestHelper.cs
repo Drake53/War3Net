@@ -1,40 +1,42 @@
-﻿using BinaryReaderExtensions = War3Net.Build.Extensions.BinaryReaderExtensions;
-using BinaryWriterExtensions = War3Net.Build.Extensions.BinaryWriterExtensions;
-
-namespace War3Net.Build.Core.Tests
+﻿namespace War3Net.Build.Core.Tests
 {
-    internal static class SerializationTestHelper<TFile>
+    internal static class SerializationTestHelper
     {
-        private static readonly MethodInfo _binaryReadMethod = typeof(BinaryReaderExtensions).GetMethod($"Read{typeof(TFile).Name}", new[] { typeof(BinaryReader) })!;
-        private static readonly MethodInfo _binaryWriteMethod = typeof(BinaryWriterExtensions).GetMethod(nameof(BinaryWriter.Write), new[] { typeof(BinaryWriter), typeof(TFile) })!;
-
-        internal static void RunBinaryRWTest(string filePath)
+        internal static void RunBinaryRWTest<TFile>(
+            string filePath,
+            Func<BinaryReader, TFile> read,
+            Action<BinaryWriter, TFile> write)
         {
             using var expectedStream = MpqFile.OpenRead(filePath);
             using var reader = new BinaryReader(expectedStream);
-            var parsedFile = _binaryReadMethod.Invoke(null, new object?[] { reader });
+            var parsedFile = read(reader);
 
             using var actualStream = new MemoryStream();
             using var writer = new BinaryWriter(actualStream);
-            _binaryWriteMethod.Invoke(null, new object?[] { writer, parsedFile });
+            write(writer, parsedFile);
             writer.Flush();
 
             StreamAssert.AreEqual(expectedStream, actualStream, true);
         }
 
-        internal static void RunJsonRWTest(string filePath, bool useStringEnumConverter)
+        internal static void RunJsonRWTest<TFile>(
+            string filePath,
+            Func<BinaryReader, TFile> read,
+            Action<BinaryWriter, TFile> write,
+            bool useStringEnumConverter)
         {
             using var expectedStream = MpqFile.OpenRead(filePath);
             using var reader = new BinaryReader(expectedStream);
-            var parsedFile = _binaryReadMethod.Invoke(null, new object?[] { reader });
+            var parsedFile = read(reader);
 
             var options = GetJsonSerializerOptions(useStringEnumConverter);
             var json = JsonSerializer.Serialize(parsedFile, options);
             var deserializedFile = JsonSerializer.Deserialize<TFile>(json, options);
+            Assert.IsNotNull(deserializedFile);
 
             using var actualStream = new MemoryStream();
             using var writer = new BinaryWriter(actualStream);
-            _binaryWriteMethod.Invoke(null, new object?[] { writer, deserializedFile });
+            write(writer, deserializedFile);
             writer.Flush();
 
             StreamAssert.AreEqual(expectedStream, actualStream, true, false);

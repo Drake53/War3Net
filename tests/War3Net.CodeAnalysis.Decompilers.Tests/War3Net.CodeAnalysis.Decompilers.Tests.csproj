@@ -4,14 +4,9 @@
     <TargetFramework>net$(NETCoreAppMaximumVersion)</TargetFramework>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(PACK)'!='true'">
+  <ItemGroup>
     <ProjectReference Include="..\..\src\War3Net.Build\War3Net.Build.csproj" />
     <ProjectReference Include="..\..\src\War3Net.CodeAnalysis.Decompilers\War3Net.CodeAnalysis.Decompilers.csproj" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(PACK)'=='true'">
-    <PackageReference Include="War3Net.Build" />
-    <PackageReference Include="War3Net.CodeAnalysis.Decompilers" />
   </ItemGroup>
 
 </Project>

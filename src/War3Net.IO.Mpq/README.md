@@ -4,7 +4,7 @@
 
 War3Net.IO.Mpq is a .NET library for reading and writing MPQ (MoPaQ) archives, a container format used by Blizzard games including Warcraft III. It is part of the [War3Net](https://github.com/Drake53/War3Net) modding library.
 
-## Key features
+## Key Features
 
 * Open and read files from existing MPQ archives
 * Create new MPQ archives with customizable options
@@ -118,7 +118,7 @@ The main types provided by this library are:
 * [War3Net.Build.Core](https://www.nuget.org/packages/War3Net.Build.Core) - Parsers and serializers for war3map files
 * [War3Net.IO.Compression](https://www.nuget.org/packages/War3Net.IO.Compression) - Compression algorithms for MPQ files
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.IO.Mpq is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 

@@ -10,7 +10,10 @@
             "306913.w3x/war3map.w3d")]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<DoodadObjectData>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadDoodadObjectData,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
@@ -20,7 +23,11 @@
             "306913.w3x/war3map.w3d")]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<DoodadObjectData>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadDoodadObjectData,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
@@ -30,7 +37,11 @@
             "306913.w3x/war3map.w3d")]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<DoodadObjectData>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadDoodadObjectData,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }

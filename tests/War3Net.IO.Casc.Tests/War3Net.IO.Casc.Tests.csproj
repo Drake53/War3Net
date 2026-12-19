@@ -8,12 +8,4 @@
     <ProjectReference Include="..\..\src\War3Net.IO.Casc\War3Net.IO.Casc.csproj" />
   </ItemGroup>
 
-  <!--<ItemGroup Condition="'$(PACK)'!='true'">
-    <ProjectReference Include="..\..\src\War3Net.IO.Casc\War3Net.IO.Casc.csproj" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(PACK)'=='true'">
-    <PackageReference Include="War3Net.IO.Casc" />
-  </ItemGroup>-->
-
 </Project>

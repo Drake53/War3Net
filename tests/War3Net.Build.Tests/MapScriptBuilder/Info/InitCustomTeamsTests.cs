@@ -3,7 +3,7 @@
     public partial class MapScriptBuilderTests
     {
         [FlakyTestMethod]
-        [DynamicData(nameof(GetTestDataInitCustomTeams), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestDataInitCustomTeams))]
         public void TestBodyInitCustomTeams(MapScriptBuilderTestData testData)
         {
             AssertFunctionGeneratedCorrectly(
@@ -13,7 +13,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestConditionInitCustomTeams(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.ContainsKey(MapScriptBuilder.GeneratedFunctionName.InitCustomTeams);
@@ -23,7 +23,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetUnobfuscatedTestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetUnobfuscatedTestData))]
         public void TestInvokeConditionInitCustomTeams(MapScriptBuilderTestData testData)
         {
             var expected = testData.DeclaredFunctions.TryGetValue(MapScriptBuilder.GeneratedFunctionName.Config, out var config) &&

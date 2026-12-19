@@ -6,7 +6,7 @@ namespace War3Net.CodeAnalysis.Jass.Tests.Parser
     public class ExpressionParserTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetTestExpressions), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetTestExpressions))]
         public void TestExpressionParser(string expression, JassExpressionSyntax? expected = null)
         {
             if (expected is null)

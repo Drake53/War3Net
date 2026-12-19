@@ -4,7 +4,7 @@
 
 War3Net.Drawing.Blp is a .NET library for reading and writing BLP texture files, an image format used by Blizzard games including Warcraft III and World of Warcraft. It is part of the [War3Net](https://github.com/Drake53/War3Net) modding library.
 
-## Key features
+## Key Features
 
 * Read BLP1 files (Warcraft III: Reign of Chaos and The Frozen Throne)
 * Read BLP2 files (World of Warcraft)
@@ -116,7 +116,7 @@ The main types provided by this library are:
 * [War3Net.Build](https://www.nuget.org/packages/War3Net.Build) - Generate JASS map scripts and compile maps
 * [War3Net.IO.Mpq](https://www.nuget.org/packages/War3Net.IO.Mpq) - Read and write MPQ archives
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.Drawing.Blp is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 

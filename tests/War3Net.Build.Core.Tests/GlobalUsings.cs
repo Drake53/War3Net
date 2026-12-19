@@ -24,3 +24,5 @@ global using War3Net.Common.Extensions;
 global using War3Net.Common.Providers;
 global using War3Net.IO.Mpq;
 global using War3Net.TestTools.UnitTesting;
+global using BinaryReaderExtensions = War3Net.Build.Extensions.BinaryReaderExtensions;
+global using BinaryWriterExtensions = War3Net.Build.Extensions.BinaryWriterExtensions;

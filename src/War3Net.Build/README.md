@@ -4,7 +4,7 @@
 
 War3Net.Build is a library for generating complete Warcraft III map scripts (JASS) from map data and compiling C# source code to Lua for use in Warcraft III maps. It is part of the [War3Net](https://github.com/Drake53/War3Net) modding library.
 
-## Key features
+## Key Features
 
 * Generate complete JASS map scripts from `Map` objects
 * Compile C# code to war3map.lua using CSharpLua
@@ -77,7 +77,7 @@ The main types provided by this library are:
 * [War3Net.CodeAnalysis.Transpilers](https://www.nuget.org/packages/War3Net.CodeAnalysis.Transpilers) - Transpile JASS to C# or Lua
 * [War3Net.IO.Mpq](https://www.nuget.org/packages/War3Net.IO.Mpq) - Read and write MPQ archives
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.Build is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 

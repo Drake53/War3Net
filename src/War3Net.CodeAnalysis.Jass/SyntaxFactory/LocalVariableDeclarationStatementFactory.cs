@@ -47,7 +47,7 @@
                     ParseIdentifierName(name)));
         }
 
-        public static JassLocalVariableDeclarationStatementSyntax LocalVariableDeclarationStatement(JassTypeSyntax type, JassIdentifierNameSyntax identifierName, JassEqualsValueClauseSyntax value)
+        public static JassLocalVariableDeclarationStatementSyntax LocalVariableDeclarationStatement(JassTypeSyntax type, JassIdentifierNameSyntax identifierName, JassEqualsValueClauseSyntax? value)
         {
             return new JassLocalVariableDeclarationStatementSyntax(
                 Token(JassSyntaxKind.LocalKeyword),
@@ -67,7 +67,7 @@
                     EqualsValueClause(value)));
         }
 
-        public static JassLocalVariableDeclarationStatementSyntax LocalVariableDeclarationStatement(JassTypeSyntax type, string name, JassEqualsValueClauseSyntax value)
+        public static JassLocalVariableDeclarationStatementSyntax LocalVariableDeclarationStatement(JassTypeSyntax type, string name, JassEqualsValueClauseSyntax? value)
         {
             return new JassLocalVariableDeclarationStatementSyntax(
                 Token(JassSyntaxKind.LocalKeyword),
@@ -87,7 +87,7 @@
                     EqualsValueClause(value)));
         }
 
-        public static JassLocalVariableDeclarationStatementSyntax LocalVariableDeclarationStatement(string type, JassIdentifierNameSyntax identifierName, JassEqualsValueClauseSyntax value)
+        public static JassLocalVariableDeclarationStatementSyntax LocalVariableDeclarationStatement(string type, JassIdentifierNameSyntax identifierName, JassEqualsValueClauseSyntax? value)
         {
             return new JassLocalVariableDeclarationStatementSyntax(
                 Token(JassSyntaxKind.LocalKeyword),
@@ -107,7 +107,7 @@
                     EqualsValueClause(value)));
         }
 
-        public static JassLocalVariableDeclarationStatementSyntax LocalVariableDeclarationStatement(string type, string name, JassEqualsValueClauseSyntax value)
+        public static JassLocalVariableDeclarationStatementSyntax LocalVariableDeclarationStatement(string type, string name, JassEqualsValueClauseSyntax? value)
         {
             return new JassLocalVariableDeclarationStatementSyntax(
                 Token(JassSyntaxKind.LocalKeyword),

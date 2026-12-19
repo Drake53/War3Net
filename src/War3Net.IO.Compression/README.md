@@ -4,7 +4,7 @@
 
 War3Net.IO.Compression is a .NET library providing compression and decompression algorithms used in MPQ (MoPaQ) archives. It is part of the [War3Net](https://github.com/Drake53/War3Net) modding library for Warcraft III.
 
-## Key features
+## Key Features
 
 * Compress and decompress data using ZLib (DEFLATE)
 * Decompress PKLib (PKWARE) compressed data
@@ -88,7 +88,7 @@ The main types provided by this library are:
 * [War3Net.Build](https://www.nuget.org/packages/War3Net.Build) - Generate JASS map scripts and compile maps
 * [War3Net.Build.Core](https://www.nuget.org/packages/War3Net.Build.Core) - Parsers and serializers for war3map files
 
-## Feedback and contributing
+## Feedback and Contributing
 
 War3Net.IO.Compression is released as open source under the [MIT license](https://github.com/Drake53/War3Net/blob/master/LICENSE). Bug reports and contributions are welcome at [the GitHub repository](https://github.com/Drake53/War3Net).
 

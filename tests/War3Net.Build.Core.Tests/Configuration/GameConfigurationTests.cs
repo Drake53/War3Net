@@ -7,21 +7,32 @@
         [DynamicTestData(TestDataFileType.GameConfiguration)]
         public void TestBinarySerialization(string filePath)
         {
-            SerializationTestHelper<GameConfiguration>.RunBinaryRWTest(filePath);
+            SerializationTestHelper.RunBinaryRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadGameConfiguration,
+                BinaryWriterExtensions.Write);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.GameConfiguration)]
         public void TestJsonSerialization(string filePath)
         {
-            SerializationTestHelper<GameConfiguration>.RunJsonRWTest(filePath, false);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadGameConfiguration,
+                BinaryWriterExtensions.Write,
+                false);
         }
 
         [TestMethod]
         [DynamicTestData(TestDataFileType.GameConfiguration)]
         public void TestJsonSerializationStringEnums(string filePath)
         {
-            SerializationTestHelper<GameConfiguration>.RunJsonRWTest(filePath, true);
+            SerializationTestHelper.RunJsonRWTest(
+                filePath,
+                BinaryReaderExtensions.ReadGameConfiguration,
+                BinaryWriterExtensions.Write,
+                true);
         }
     }
 }

@@ -4,14 +4,14 @@
     public class JassSyntaxFactsTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetValidIdentifiers), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetValidIdentifiers))]
         public void TestValidIdentifiers(string? identifier)
         {
             Assert.IsTrue(JassSyntaxFacts.IsValidIdentifier(identifier));
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetInvalidIdentifiers), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetInvalidIdentifiers))]
         public void TestInvalidIdentifiers(string? identifier)
         {
             Assert.IsFalse(JassSyntaxFacts.IsValidIdentifier(identifier));

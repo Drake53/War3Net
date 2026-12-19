@@ -4,14 +4,14 @@
     public class MpqFileTests
     {
         [TestMethod]
-        [DynamicData(nameof(GetFileProviderFileExistsTestCases), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetFileProviderFileExistsTestCases))]
         public void TestFileProviderFileExists(string path, bool expected)
         {
             Assert.AreEqual(expected, MpqFile.Exists(path));
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetFileProviderFileExistsTestCases), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetFileProviderFileExistsTestCases))]
         public void TestFileProviderGetFile(string path, bool expected)
         {
             if (expected)
@@ -21,7 +21,7 @@
             }
             else
             {
-                Assert.ThrowsException<FileNotFoundException>(() =>
+                Assert.ThrowsExactly<FileNotFoundException>(() =>
                 {
                     using var file = MpqFile.OpenRead(path);
                 });
