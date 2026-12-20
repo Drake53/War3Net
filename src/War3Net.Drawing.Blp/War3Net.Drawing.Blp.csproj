@@ -11,10 +11,12 @@
 
   <ItemGroup Condition="'$(PUBLISH)'!='true'">
     <ProjectReference Include="..\War3Net.Common\War3Net.Common.csproj" />
+    <ProjectReference Include="..\War3Net.Drawing.Jpeg\War3Net.Drawing.Jpeg.csproj" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(PUBLISH)'=='true'">
     <PackageReference Include="War3Net.Common" />
+    <PackageReference Include="War3Net.Drawing.Jpeg" />
   </ItemGroup>
 
 </Project>
