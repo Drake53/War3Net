@@ -7,15 +7,6 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
 
-  <PropertyGroup Condition="$([System.String]::Copy('$(TargetFramework)').Contains('-windows'))">
-    <UseWPF>true</UseWPF>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="JpegLibrary" />
-    <PackageReference Include="SixLabors.ImageSharp" ExcludeAssets="build" />
-  </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\..\src\War3Net.Drawing.Jpeg\War3Net.Drawing.Jpeg.csproj" />
   </ItemGroup>

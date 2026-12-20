@@ -4,6 +4,3 @@
 [submodule "submodules/FastMDX"]
 	path = submodules/FastMDX
 	url = https://github.com/Drake53/FastMDX
-[submodule "submodules/JpegLibrary"]
-	path = submodules/JpegLibrary
-	url = https://github.com/Drake53/JpegLibrary
