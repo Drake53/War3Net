@@ -767,7 +767,7 @@
         }
 
         /// <summary>
-        /// Enumerates the <see cref="HashTable"/>'s live entries (i.e. excluding empty and deleted entries).
+        /// Enumerates the <see cref="HashTable"/>'s live entries (i.e. excluding empty and deleted entries, and entries whose block index is past the block table).
         /// </summary>
         /// <remarks>
         /// A <see cref="MpqHash"/>'s corresponding <see cref="MpqEntry"/> can be retrieved through <see cref="this[int]"/>,
@@ -778,7 +778,9 @@
             for (var i = 0; i < _hashTable.Size; i++)
             {
                 var hash = _hashTable[i];
-                if (!hash.IsEmpty && !hash.IsDeleted)
+
+                // An entry that points at no block, empty, deleted or past the block table, is not a file.
+                if (hash.BlockIndex < _blockTable.Size)
                 {
                     yield return hash;
                 }
