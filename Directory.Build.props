@@ -23,7 +23,7 @@
     <None Remove="$(MSBuildThisFileDirectory)stylecop.json" />
   </ItemGroup>
   <PropertyGroup Condition="'$(PUBLISH)'!='true'">
-    <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+    <AnalysisMode>all</AnalysisMode>
     <AnalysisLevel>5</AnalysisLevel>
   </PropertyGroup>
   <PropertyGroup>
