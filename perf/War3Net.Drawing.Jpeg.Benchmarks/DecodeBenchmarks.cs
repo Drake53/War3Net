@@ -26,19 +26,6 @@
         }
 
         [Benchmark(Baseline = true)]
-        public byte[] JpegLibrary_Decode()
-        {
-            var decoder = new JpegLibrary.JpegDecoder();
-            decoder.SetInput(_jpeg);
-            decoder.Identify();
-
-            var output = new byte[decoder.Width * decoder.Height * decoder.NumberOfComponents];
-            decoder.SetOutputWriter(new RawBlockWriter(output, decoder.Width, decoder.Height, decoder.NumberOfComponents));
-            decoder.Decode();
-            return output;
-        }
-
-        [Benchmark]
         public byte[] War3Net_Decode()
         {
             return new JpegDecoder(_jpeg).Decode();
@@ -71,30 +58,5 @@
                 SimdSupport.MaximumWidth = SimdWidth.Vector256;
             }
         }
-
-#if WINDOWS
-        [Benchmark]
-        public byte[] Wpf_Decode()
-        {
-            var decoder = new System.Windows.Media.Imaging.JpegBitmapDecoder(
-                new MemoryStream(_jpeg),
-                System.Windows.Media.Imaging.BitmapCreateOptions.PreservePixelFormat,
-                System.Windows.Media.Imaging.BitmapCacheOption.Default);
-
-            var bitmap = decoder.Frames[0];
-            var bytesPerPixel = (bitmap.Format.BitsPerPixel + 7) / 8;
-            var stride = bitmap.PixelWidth * bytesPerPixel;
-
-            var pixelData = new byte[stride * bitmap.PixelHeight];
-            bitmap.CopyPixels(pixelData, stride, 0);
-
-            for (var i = 0; i < pixelData.Length; i++)
-            {
-                pixelData[i] = (byte)(255 - pixelData[i]);
-            }
-
-            return pixelData;
-        }
-#endif
     }
 }
