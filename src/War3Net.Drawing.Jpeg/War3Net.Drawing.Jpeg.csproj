@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(TfmGroupDotNet)</TargetFrameworks>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Description>High-performance JPEG decoder and encoder for BLP files. Not intended as a general-purpose JPEG library.</Description>
+    <PackageTags>jpeg;jpg;decoder;encoder;modding;warcraft3;wc3</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PUBLISH)'=='true'">
+    <DefineConstants>$(DefineConstants);SIMD_TOGGLE_DISABLED</DefineConstants>
+  </PropertyGroup>
+
+</Project>

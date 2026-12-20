@@ -8,6 +8,7 @@
   <Folder Name="/perf/">
     <Project Path="perf/War3Net.CodeAnalysis.Jass.Benchmarks/War3Net.CodeAnalysis.Jass.Benchmarks.csproj" />
     <Project Path="perf/War3Net.Drawing.Blp.Benchmarks/War3Net.Drawing.Blp.Benchmarks.csproj" />
+    <Project Path="perf/War3Net.Drawing.Jpeg.Benchmarks/War3Net.Drawing.Jpeg.Benchmarks.csproj" />
     <Project Path="perf/War3Net.Modeling.Benchmarks/War3Net.Modeling.Benchmarks.csproj" />
     <Project Path="perf/War3Net.Runtime.Benchmarks/War3Net.Runtime.Benchmarks.csproj" />
   </Folder>
@@ -21,6 +22,7 @@
     <Project Path="src/War3Net.CodeAnalysis/War3Net.CodeAnalysis.csproj" />
     <Project Path="src/War3Net.Common/War3Net.Common.csproj" />
     <Project Path="src/War3Net.Drawing.Blp/War3Net.Drawing.Blp.csproj" />
+    <Project Path="src/War3Net.Drawing.Jpeg/War3Net.Drawing.Jpeg.csproj" />
     <Project Path="src/War3Net.IO.Casc/War3Net.IO.Casc.csproj" />
     <Project Path="src/War3Net.IO.Compression/War3Net.IO.Compression.csproj" />
     <Project Path="src/War3Net.IO.Mpq/War3Net.IO.Mpq.csproj" />
@@ -48,6 +50,7 @@
     <Project Path="tests/War3Net.CodeAnalysis.VJass.Tests/War3Net.CodeAnalysis.VJass.Tests.csproj" />
     <Project Path="tests/War3Net.Common.Tests/War3Net.Common.Tests.csproj" />
     <Project Path="tests/War3Net.Drawing.Blp.Tests/War3Net.Drawing.Blp.Tests.csproj" />
+    <Project Path="tests/War3Net.Drawing.Jpeg.Tests/War3Net.Drawing.Jpeg.Tests.csproj" />
     <Project Path="tests/War3Net.IO.Casc.Tests/War3Net.IO.Casc.Tests.csproj" />
     <Project Path="tests/War3Net.IO.Compression.Tests/War3Net.IO.Compression.Tests.csproj" />
     <Project Path="tests/War3Net.IO.Mpq.Tests/War3Net.IO.Mpq.Tests.csproj" />
