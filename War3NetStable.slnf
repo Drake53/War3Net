@@ -2,6 +2,7 @@
   "solution": {
     "path": "War3Net.slnx",
     "projects": [
+      "perf\\War3Net.Drawing.Jpeg.Benchmarks\\War3Net.Drawing.Jpeg.Benchmarks.csproj",
       "src\\War3Net.Build.Core\\War3Net.Build.Core.csproj",
       "src\\War3Net.Build\\War3Net.Build.csproj",
       "src\\War3Net.CodeAnalysis.Decompilers\\War3Net.CodeAnalysis.Decompilers.csproj",
