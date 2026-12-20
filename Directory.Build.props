@@ -35,6 +35,5 @@
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
     <TfmGroupDotNet>net6.0;net10.0</TfmGroupDotNet>
-    <TfmGroupDotNetWindows>net6.0;net6.0-windows;net10.0;net10.0-windows</TfmGroupDotNetWindows>
   </PropertyGroup>
 </Project>
