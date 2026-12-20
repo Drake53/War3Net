@@ -6,9 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- External dependencies (WPF, JpegLibrary, SixLabors) were replaced by `War3Net.Drawing.Jpeg`.
+- Removed the WPF-specific `BlpFile.GetBitmapSource` method; use `BlpFile.GetPixels` instead.
+
 ### Added
 
-- Added .NET 10.0 target frameworks; the package now targets `net6.0`, `net6.0-windows`, `net10.0`, and `net10.0-windows`.
+- Added .NET 10.0 target framework; the package now targets both .NET 6.0 and .NET 10.0.
+
+### Changed
+
+- `BlpEncoder` now uses the luminance tables for all channels, so output differs at the same `JpegQuality`.
 
 ## [v6.0.2] - 2026-03-01
 
