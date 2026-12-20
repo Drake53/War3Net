@@ -13,7 +13,6 @@ War3Net.Drawing.Blp is a .NET library for reading and writing BLP texture files,
 * Extract pixel data in BGRA or RGBA format
 * Access all mipmap levels within a BLP file
 * Automatic mipmap generation when encoding
-* Windows-specific `BitmapSource` conversion (WPF)
 
 ## How to Use
 
@@ -89,19 +88,6 @@ using var outputStream = File.Create("output.blp");
 encoder.Encode(outputStream, width, height, bgraPixels);
 ```
 
-### Convert to BitmapSource (Windows WPF)
-
-```csharp
-using War3Net.Drawing.Blp;
-using System.Windows.Media.Imaging;
-
-using var stream = File.OpenRead("texture.blp");
-using var blpFile = new BlpFile(stream);
-
-// Get a WPF BitmapSource (Windows only)
-BitmapSource bitmap = blpFile.GetBitmapSource(mipMapLevel: 0);
-```
-
 ## Main Types
 
 The main types provided by this library are:
@@ -113,6 +99,7 @@ The main types provided by this library are:
 
 ## Related Packages
 
+* [War3Net.Drawing.Jpeg](https://www.nuget.org/packages/War3Net.Drawing.Jpeg) - High-performance JPEG decoder and encoder for BLP files.
 * [War3Net.Build](https://www.nuget.org/packages/War3Net.Build) - Generate JASS map scripts and compile maps
 * [War3Net.IO.Mpq](https://www.nuget.org/packages/War3Net.IO.Mpq) - Read and write MPQ archives
 

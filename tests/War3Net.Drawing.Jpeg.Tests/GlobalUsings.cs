@@ -1,0 +1,13 @@
+﻿global using System;
+global using System.Buffers.Binary;
+global using System.Collections.Generic;
+global using System.IO;
+global using System.Linq;
+global using System.Threading.Tasks;
+global using Microsoft.VisualStudio.TestTools.UnitTesting;
+global using War3Net.Drawing.Jpeg.Encoding;
+global using War3Net.Drawing.Jpeg.Format;
+global using War3Net.Drawing.Jpeg.Huffman;
+global using War3Net.Drawing.Jpeg.IO;
+global using War3Net.Drawing.Jpeg.Tests.Helpers;
+global using War3Net.TestTools.UnitTesting;

@@ -1,57 +1,37 @@
-﻿namespace War3Net.Drawing.Blp.Tests
+﻿using System.Security.Cryptography;
+
+namespace War3Net.Drawing.Blp.Tests
 {
     [TestClass]
     public class BlpImageTest
     {
-#if WINDOWS
         [TestMethod]
         [DynamicData(nameof(GetBlpImageData))]
-        public void TestGetBlpBitmapSource(string inputImagePath, string expectedImagePath, int mipMapLevel)
+        public void TestGetBlpPixels(
+            string inputImagePath,
+            int mipMapLevel,
+            int expectedWidth,
+            int expectedHeight,
+            string expectedPixelHash)
         {
-            using (var fileStream = File.OpenRead(inputImagePath))
-            {
-                using var expectedImage = new Bitmap(expectedImagePath);
-                using var blpFile = new BlpFile(fileStream);
-                var actualImage = blpFile.GetBitmapSource(mipMapLevel);
+            using var fileStream = File.OpenRead(inputImagePath);
+            using var blpFile = new BlpFile(fileStream);
+            var actualPixels = blpFile.GetPixels(mipMapLevel, out var actualWidth, out var actualHeight);
 
-                Assert.AreEqual(expectedImage.Width, actualImage.PixelWidth);
-                Assert.AreEqual(expectedImage.Height, actualImage.PixelHeight);
-
-                var bytesPerPixel = (actualImage.Format.BitsPerPixel + 7) / 8;
-                var stride = bytesPerPixel * actualImage.PixelWidth;
-                var bytes = new byte[stride * actualImage.PixelHeight];
-                actualImage.CopyPixels(bytes, stride, 0);
-
-                for (var y = 0; y < expectedImage.Height; y++)
-                {
-                    for (var x = 0; x < expectedImage.Width; x++)
-                    {
-                        var offset = (y * stride) + (x * bytesPerPixel);
-
-                        // Assumes actualImage.Format is either PixelFormats.Bgr32 or PixelFormats.Bgra32
-                        Assert.AreEqual(expectedImage.GetPixel(x, y).B, bytes[offset + 0]);
-                        Assert.AreEqual(expectedImage.GetPixel(x, y).G, bytes[offset + 1]);
-                        Assert.AreEqual(expectedImage.GetPixel(x, y).R, bytes[offset + 2]);
-
-                        if (bytesPerPixel > 3)
-                        {
-                            Assert.AreEqual(expectedImage.GetPixel(x, y).A, bytes[offset + 3]);
-                        }
-                    }
-                }
-            }
+            Assert.AreEqual(expectedWidth, actualWidth);
+            Assert.AreEqual(expectedHeight, actualHeight);
+            Assert.AreEqual(expectedPixelHash, Convert.ToHexString(SHA256.HashData(actualPixels)));
         }
-#endif
 
         private static IEnumerable<object[]> GetBlpImageData()
         {
-            yield return new object[] { TestDataProvider.GetPath("Blp/colorJpg75Mip8Blp1.blp"), TestDataProvider.GetPath("Blp/color.png"), 0 };
-            yield return new object[] { TestDataProvider.GetPath("Blp/colorPalettedMip8Blp1.blp"), TestDataProvider.GetPath("Blp/color.png"), 0 };
+            yield return new object[] { TestDataProvider.GetPath("Blp/colorJpg75Mip8Blp1.blp"), 0, 128, 128, "4B5A4A9DB32D37EFEE97AF2FE26BE62D9A819AAA3B39717C199214C6C0CB455A" };
+            yield return new object[] { TestDataProvider.GetPath("Blp/colorPalettedMip8Blp1.blp"), 0, 128, 128, "4B5A4A9DB32D37EFEE97AF2FE26BE62D9A819AAA3B39717C199214C6C0CB455A" };
 
-            yield return new object[] { TestDataProvider.GetPath("Blp/colorDxtMip8Blp2.blp"), TestDataProvider.GetPath("Blp/color.png"), 0 };
-            yield return new object[] { TestDataProvider.GetPath("Blp/colorPalettedMip8Blp2.blp"), TestDataProvider.GetPath("Blp/color.png"), 0 };
+            yield return new object[] { TestDataProvider.GetPath("Blp/colorDxtMip8Blp2.blp"), 0, 128, 128, "4B5A4A9DB32D37EFEE97AF2FE26BE62D9A819AAA3B39717C199214C6C0CB455A" };
+            yield return new object[] { TestDataProvider.GetPath("Blp/colorPalettedMip8Blp2.blp"), 0, 128, 128, "4B5A4A9DB32D37EFEE97AF2FE26BE62D9A819AAA3B39717C199214C6C0CB455A" };
 
-            yield return new object[] { TestDataProvider.GetPath("Blp/map101.blp"), TestDataProvider.GetPath("Blp/map101.png"), 0 };
+            yield return new object[] { TestDataProvider.GetPath("Blp/map101.blp"), 0, 256, 256, "AE79440EB62C1ECD2E1FFB0E1983721EB662A4AD75306375A036841D19411AF9" };
         }
     }
 }

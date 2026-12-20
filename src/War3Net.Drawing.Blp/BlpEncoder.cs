@@ -4,7 +4,6 @@
     /// Encoder for creating BLP1 files with JPEG compression and BGRA channels.
     /// BLP1 uses a non-standard 4-channel JPEG format (BGRA) instead of the typical 3-channel RGB.
     /// The encoder stores normal (non-inverted) pixel values in the JPEG stream.
-    /// Decoding behavior is platform-specific: Windows WPF inverts after decoding, JpegLibrary returns raw values.
     /// </summary>
     public sealed class BlpEncoder
     {
@@ -167,59 +166,9 @@
 
         private byte[] EncodeJpeg(byte[] bgra, int width, int height)
         {
-            // BLP1 uses non-standard 4-channel JPEG (BGRA format instead of RGB/CMYK)
-            // Pixel values are stored normally (NOT inverted) in the JPEG stream
-            // The decoder handles platform-specific interpretation:
-            // - Windows WPF: interprets as RGB/RGBA, inverts after decoding
-            // - JpegLibrary: reads raw 4-channel data directly
-            var encoder = new JpegEncoder();
+            var encoder = new JpegEncoder(new JpegEncoderOptions { Quality = _options.JpegQuality });
 
-            // Set quantization tables for all 4 components
-            // Each component needs its own quantization table with unique identifier
-            var qTable0 = JpegStandardQuantizationTable.ScaleByQuality(
-                JpegStandardQuantizationTable.GetLuminanceTable(JpegElementPrecision.Precision8Bit, 0),
-                _options.JpegQuality);
-            var qTable1 = JpegStandardQuantizationTable.ScaleByQuality(
-                JpegStandardQuantizationTable.GetChrominanceTable(JpegElementPrecision.Precision8Bit, 1),
-                _options.JpegQuality);
-            var qTable2 = JpegStandardQuantizationTable.ScaleByQuality(
-                JpegStandardQuantizationTable.GetChrominanceTable(JpegElementPrecision.Precision8Bit, 2),
-                _options.JpegQuality);
-            var qTable3 = JpegStandardQuantizationTable.ScaleByQuality(
-                JpegStandardQuantizationTable.GetChrominanceTable(JpegElementPrecision.Precision8Bit, 3),
-                _options.JpegQuality);
-
-            encoder.SetQuantizationTable(qTable0);
-            encoder.SetQuantizationTable(qTable1);
-            encoder.SetQuantizationTable(qTable2);
-            encoder.SetQuantizationTable(qTable3);
-
-            // Set Huffman tables (we'll reuse the same tables for all components)
-            encoder.SetHuffmanTable(true, 0, JpegStandardHuffmanEncodingTable.GetLuminanceDCTable());
-            encoder.SetHuffmanTable(false, 0, JpegStandardHuffmanEncodingTable.GetLuminanceACTable());
-            encoder.SetHuffmanTable(true, 1, JpegStandardHuffmanEncodingTable.GetChrominanceDCTable());
-            encoder.SetHuffmanTable(false, 1, JpegStandardHuffmanEncodingTable.GetChrominanceACTable());
-            encoder.SetHuffmanTable(true, 2, JpegStandardHuffmanEncodingTable.GetChrominanceDCTable());
-            encoder.SetHuffmanTable(false, 2, JpegStandardHuffmanEncodingTable.GetChrominanceACTable());
-            encoder.SetHuffmanTable(true, 3, JpegStandardHuffmanEncodingTable.GetChrominanceDCTable());
-            encoder.SetHuffmanTable(false, 3, JpegStandardHuffmanEncodingTable.GetChrominanceACTable());
-
-            // Add 4 components (BGRA - non-standard for JPEG!)
-            // Parameters: componentId, quantTableId, dcTableId, acTableId, hSampling, vSampling
-            encoder.AddComponent(1, 0, 0, 0, 1, 1); // Blue component
-            encoder.AddComponent(2, 1, 1, 1, 1, 1); // Green component
-            encoder.AddComponent(3, 2, 2, 2, 1, 1); // Red component
-            encoder.AddComponent(4, 3, 3, 3, 1, 1); // Alpha component
-
-            // Set input reader with original (non-inverted) pixel data
-            encoder.SetInputReader(new JpegBufferInputReader(width, height, 4, bgra));
-
-            // Encode to buffer
-            var writer = new System.Buffers.ArrayBufferWriter<byte>();
-            encoder.SetOutput(writer);
-            encoder.Encode();
-
-            return writer.WrittenSpan.ToArray();
+            return encoder.Encode(bgra, width, height, 4);
         }
 
         private void WriteHeader(BinaryWriter writer, int width, int height, int mipmapCount)

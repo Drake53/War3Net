@@ -1,8 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <TargetFrameworks>$(TfmGroupDotNetWindows)</TargetFrameworks>
+    <TargetFrameworks>$(TfmGroupDotNet)</TargetFrameworks>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -10,20 +9,14 @@
     <PackageTags>blp;modding;warcraft3;wc3</PackageTags>
   </PropertyGroup>
 
-  <PropertyGroup Condition="$([System.String]::Copy('$(TargetFramework)').Contains('-windows'))">
-    <UseWPF>true</UseWPF>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="JpegLibrary" />
-  </ItemGroup>
-
   <ItemGroup Condition="'$(PUBLISH)'!='true'">
     <ProjectReference Include="..\War3Net.Common\War3Net.Common.csproj" />
+    <ProjectReference Include="..\War3Net.Drawing.Jpeg\War3Net.Drawing.Jpeg.csproj" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(PUBLISH)'=='true'">
     <PackageReference Include="War3Net.Common" />
+    <PackageReference Include="War3Net.Drawing.Jpeg" />
   </ItemGroup>
 
 </Project>
