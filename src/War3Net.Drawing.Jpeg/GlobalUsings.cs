@@ -1,0 +1,13 @@
+﻿global using System;
+global using System.Buffers;
+global using System.Buffers.Binary;
+global using System.IO;
+global using System.Numerics;
+global using System.Runtime.CompilerServices;
+global using System.Runtime.InteropServices;
+global using System.Runtime.Intrinsics;
+global using System.Runtime.Intrinsics.X86;
+global using War3Net.Drawing.Jpeg.Dct;
+global using War3Net.Drawing.Jpeg.Format;
+global using War3Net.Drawing.Jpeg.Huffman;
+global using War3Net.Drawing.Jpeg.IO;
