@@ -22,7 +22,7 @@
   <a href="#components">Components</a> •
   <a href="#packages">Packages</a> •
   <a href="#command-line-tool">Command-Line Tool</a> •
-  <a href="#vscode-extension">VS Code Extension</a> •
+  <a href="#vs-code-extension">VS Code Extension</a> •
   <a href="#built-with-war3net">Built with War3Net</a> •
   <a href="#roadmap">Roadmap</a> •
   <a href="#contributing">Contributing</a> •
@@ -53,7 +53,7 @@ Three major components are included in War3Net:
 
 - **[NuGet packages](#packages)** — A collection of NuGet packages, each covering a Warcraft III file format or a related concern (MPQ, BLP, JASS, map building, and more). These are the foundation everything else is built on.
 - **[Command-line tool](#command-line-tool)** — `w3n`, a single CLI that exposes the modules' functionality for scripting, CI, or terminal use.
-- **[VS Code extension](#vscode-extension)** — War3Net Toolkit, which brings those same file formats into the editor, built on top of the CLI.
+- **[VS Code extension](#vs-code-extension)** — War3Net Toolkit, bringing Warcraft III file format support and JASS debugging into the IDE.
 
 ### Command-Line Tool
 
