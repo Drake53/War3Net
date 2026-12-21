@@ -1,6 +1,4 @@
-﻿using System.Security.Cryptography;
-
-namespace War3Net.Drawing.Blp.Tests
+﻿namespace War3Net.Drawing.Blp.Tests
 {
     [TestClass]
     public class BlpImageTest
