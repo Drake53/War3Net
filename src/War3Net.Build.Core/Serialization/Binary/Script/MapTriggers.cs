@@ -48,7 +48,7 @@
                 FormatVersion = reader.ReadInt32<MapTriggersFormatVersion>();
                 SubVersion = (MapTriggersSubVersion)version;
 
-                foreach (TriggerItemType triggerItemType in Enum.GetValues(typeof(TriggerItemType)))
+                foreach (var triggerItemType in Enum.GetValues<TriggerItemType>())
                 {
                     TriggerItemCounts[triggerItemType] = reader.ReadInt32();
                     nint deletedTriggerItemCount = reader.ReadInt32();
@@ -96,7 +96,7 @@
                     }
                 }
 
-                foreach (TriggerItemType triggerItemType in Enum.GetValues(typeof(TriggerItemType)))
+                foreach (var triggerItemType in Enum.GetValues<TriggerItemType>())
                 {
                     var count = TriggerItems.Count(item => item.Type == triggerItemType);
                     while (count < TriggerItemCounts[triggerItemType])
@@ -147,7 +147,7 @@
                 writer.Write((int)SubVersion);
                 writer.Write((int)FormatVersion);
 
-                foreach (TriggerItemType triggerItemType in Enum.GetValues(typeof(TriggerItemType)))
+                foreach (var triggerItemType in Enum.GetValues<TriggerItemType>())
                 {
                     writer.Write(TriggerItemCounts.TryGetValue(triggerItemType, out var count) ? count : TriggerItems.Count(item => item.Type == triggerItemType));
 

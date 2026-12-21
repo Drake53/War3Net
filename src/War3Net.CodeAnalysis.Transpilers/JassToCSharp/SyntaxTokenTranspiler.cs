@@ -176,7 +176,7 @@
 
         private static IEnumerable<string> GetReservedKeywords()
         {
-            foreach (SyntaxKind syntaxKind in Enum.GetValues(typeof(SyntaxKind)))
+            foreach (var syntaxKind in Enum.GetValues<SyntaxKind>())
             {
                 if (SyntaxFacts.IsReservedKeyword(syntaxKind))
                 {
