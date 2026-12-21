@@ -1,6 +1,4 @@
-﻿using War3Net.Drawing.Jpeg.Encoding;
-
-namespace War3Net.Drawing.Jpeg
+﻿namespace War3Net.Drawing.Jpeg
 {
     /// <summary>Encodes interleaved component samples as a JPEG file.</summary>
     public sealed class JpegEncoder

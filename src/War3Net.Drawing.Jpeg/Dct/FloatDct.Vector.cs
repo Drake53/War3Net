@@ -1,5 +1,4 @@
-﻿using System.Runtime.Intrinsics.Arm;
-using static War3Net.Drawing.Jpeg.Vector128Operations;
+﻿using static War3Net.Drawing.Jpeg.Vector128Operations;
 
 namespace War3Net.Drawing.Jpeg.Dct
 {

@@ -1,6 +1,4 @@
-﻿using War3Net.Drawing.Jpeg.Decoding;
-
-namespace War3Net.Drawing.Jpeg
+﻿namespace War3Net.Drawing.Jpeg
 {
     /// <summary>Decodes a JPEG file into interleaved component samples.</summary>
     public sealed class JpegDecoder
