@@ -767,7 +767,7 @@
         }
 
         /// <summary>
-        /// Enumerates the <see cref="HashTable"/>'s live entries (i.e. excluding empty and deleted entries).
+        /// Enumerates the <see cref="HashTable"/>'s live entries (i.e. excluding empty and deleted entries, and entries whose block index is past the block table).
         /// </summary>
         /// <remarks>
         /// A <see cref="MpqHash"/>'s corresponding <see cref="MpqEntry"/> can be retrieved through <see cref="this[int]"/>,
@@ -778,7 +778,9 @@
             for (var i = 0; i < _hashTable.Size; i++)
             {
                 var hash = _hashTable[i];
-                if (!hash.IsEmpty && !hash.IsDeleted)
+
+                // An entry that points at no block, empty, deleted or past the block table, is not a file.
+                if (hash.BlockIndex < _blockTable.Size)
                 {
                     yield return hash;
                 }
@@ -797,7 +799,7 @@
                 var mpqHash = _hashTable[hashIndex];
                 if (!mpqHash.IsEmpty)
                 {
-                    var mpqEntry = mpqHash.IsValidBlockIndex ? _blockTable[mpqHash.BlockIndex] : null;
+                    var mpqEntry = mpqHash.BlockIndex < _blockTable.Size ? _blockTable[mpqHash.BlockIndex] : null;
                     if (mpqEntry != null)
                     {
                         // var stream = mpqHash.IsDeleted ? null : OpenFile(mpqEntry);
@@ -863,7 +865,7 @@
                 throw new ArgumentException($"The {nameof(MpqHash)} at the given index is empty.", nameof(hashTableIndex));
             }
 
-            if (mpqHash.IsDeleted)
+            if (mpqHash.BlockIndex >= _blockTable.Size)
             {
                 mpqEntry = null;
                 return false;
@@ -951,7 +953,12 @@
                 var hash = _hashTable[i];
                 if (hash.Name == name)
                 {
-                    yield return hash;
+                    // An entry that points at no block, deleted or past the block table, is not a file.
+                    if (hash.BlockIndex < _blockTable.Size)
+                    {
+                        yield return hash;
+                    }
+
                     foundAnyHash = true;
                 }
                 else if (hash.IsEmpty && foundAnyHash)
@@ -965,7 +972,12 @@
                 var hash = _hashTable[i];
                 if (hash.Name == name)
                 {
-                    yield return hash;
+                    // An entry that points at no block, deleted or past the block table, is not a file.
+                    if (hash.BlockIndex < _blockTable.Size)
+                    {
+                        yield return hash;
+                    }
+
                     foundAnyHash = true;
                 }
                 else if (hash.IsEmpty && foundAnyHash)
