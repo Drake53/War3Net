@@ -1,0 +1,10 @@
+# https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/fixing-warnings
+# https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/fixing-warnings
+# https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/warnings/overview
+
+is_global = true
+
+# Configure rule severity
+dotnet_analyzer_diagnostic.category-AOT.severity = error
+dotnet_analyzer_diagnostic.category-SingleFile.severity = error
+dotnet_analyzer_diagnostic.category-Trimming.severity = error

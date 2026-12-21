@@ -4,10 +4,10 @@ namespace War3Net.Build.Extensions
 {
     internal static class Utf8JsonWriterExtensions
     {
-        public static void WriteObject<TValue>(this Utf8JsonWriter writer, string propertyName, TValue value, JsonSerializerOptions? options = null)
+        public static void WriteObject<TValue>(this Utf8JsonWriter writer, string propertyName, TValue value, JsonSerializerOptions options)
         {
             writer.WritePropertyName(propertyName);
-            JsonSerializer.Serialize(writer, value, options);
+            JsonSerializer.Serialize(writer, value, (JsonTypeInfo<TValue>)options.GetTypeInfo(typeof(TValue)));
         }
 
         public static void Write(this Utf8JsonWriter writer, Color color)

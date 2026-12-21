@@ -52,15 +52,17 @@
 
         private static List<GameBuild> GetGameBuildsFromJson()
         {
-            var options = new JsonSerializerOptions(JsonSerializerDefaults.General)
+            var options = new JsonDocumentOptions
             {
                 AllowTrailingCommas = true,
             };
 
-            options.Converters.Add(new JsonStringEnumConverter());
-            options.Converters.Add(new JsonStringVersionConverter());
+            using var document = JsonDocument.Parse(War3Resources.GameBuilds, options);
 
-            return JsonSerializer.Deserialize<List<GameBuild>>(War3Resources.GameBuilds, options) ?? new();
+            return document.RootElement
+                .EnumerateArray()
+                .Select(static jsonElement => new GameBuild(jsonElement))
+                .ToList();
         }
     }
 }
