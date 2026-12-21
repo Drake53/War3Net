@@ -2,23 +2,31 @@
 {
     public class GameBuild
     {
-        [JsonInclude]
-        public GameExpansion GameExpansion { get; private set; }
+        internal GameBuild(JsonElement jsonElement)
+        {
+            var releaseDate = jsonElement.GetProperty(nameof(ReleaseDate));
+            var gamePatch = jsonElement.GetProperty(nameof(GamePatch));
+            var editorVersion = jsonElement.GetProperty(nameof(EditorVersion));
 
-        [JsonInclude]
-        public GameReleaseType GameReleaseType { get; private set; }
+            GameExpansion = jsonElement.GetInt32Raw<GameExpansion>(nameof(GameExpansion));
+            GameReleaseType = jsonElement.GetInt32Raw<GameReleaseType>(nameof(GameReleaseType));
+            ReleaseDate = releaseDate.ValueKind == JsonValueKind.Null ? null : releaseDate.GetDateTime();
+            GamePatch = gamePatch.ValueKind == JsonValueKind.Null ? null : gamePatch.GetInt32Raw<GamePatch>();
+            Version = jsonElement.GetVersion(nameof(Version)) ?? throw new JsonException();
+            EditorVersion = editorVersion.ValueKind == JsonValueKind.Null ? null : editorVersion.GetInt32Raw<EditorVersion>();
+        }
 
-        [JsonInclude]
-        public DateTime? ReleaseDate { get; private set; }
+        public GameExpansion GameExpansion { get; }
 
-        [JsonInclude]
-        public GamePatch? GamePatch { get; private set; }
+        public GameReleaseType GameReleaseType { get; }
 
-        [JsonInclude]
-        public Version Version { get; private set; }
+        public DateTime? ReleaseDate { get; }
 
-        [JsonInclude]
-        public EditorVersion? EditorVersion { get; private set; }
+        public GamePatch? GamePatch { get; }
+
+        public Version Version { get; }
+
+        public EditorVersion? EditorVersion { get; }
 
         public override string ToString() => $"{GameExpansion} v{Version}";
     }
