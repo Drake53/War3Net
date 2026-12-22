@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+_No unreleased changes._
+
+## [v7.0.0] - 2026-12-22
+
 ### Fixed
 
 - A hash table entry whose block index is past the block table no longer throws an `ArgumentOutOfRangeException`: `FileExists`, `OpenFile`, `TryOpenFile`, and `GetMpqFiles` treat it as no file, so `MpqArchiveBuilder` leaves it out. `EnumerateHashes` no longer yields it.
@@ -295,7 +299,8 @@ _No functional changes; version bumped to align with the rest of War3Net's v5.3.
   - `MpqLocale`, `MpqLocaleProvider`, and `MpqFileFlags` for file metadata.
   - `MpqParserException`, thrown when an archive cannot be parsed.
 
-[Unreleased]: https://github.com/Drake53/War3Net/compare/v6.0.3...HEAD
+[Unreleased]: https://github.com/Drake53/War3Net/compare/v7.0.0...HEAD
+[v7.0.0]: https://github.com/Drake53/War3Net/releases/tag/v7.0.0
 [v6.0.3]: https://github.com/Drake53/War3Net/releases/tag/v6.0.3
 [v6.0.2]: https://github.com/Drake53/War3Net/releases/tag/v2026.3.1
 [v6.0.1]: https://github.com/Drake53/War3Net/releases/tag/v2026.2.1

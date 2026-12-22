@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+_No unreleased changes._
+
+## [v7.0.0] - 2026-12-22
+
 ### Added
 
 - Added .NET 10.0 target framework; the package now targets both .NET 6.0 and .NET 10.0.
@@ -132,7 +136,8 @@ _No functional changes; version bumped to align with the rest of War3Net's v5.4.
 
 - Initial release, with `SylkParser`, `SylkTable`, and `SylkSerializer` for reading, manipulating, and writing SLK (SYLK) data files.
 
-[Unreleased]: https://github.com/Drake53/War3Net/compare/v6.0.3...HEAD
+[Unreleased]: https://github.com/Drake53/War3Net/compare/v7.0.0...HEAD
+[v7.0.0]: https://github.com/Drake53/War3Net/releases/tag/v7.0.0
 [v6.0.2]: https://github.com/Drake53/War3Net/releases/tag/v2026.3.1
 [v6.0.1]: https://github.com/Drake53/War3Net/releases/tag/v2026.2.1
 [v6.0.0]: https://github.com/Drake53/War3Net/releases/tag/v2026.1.25

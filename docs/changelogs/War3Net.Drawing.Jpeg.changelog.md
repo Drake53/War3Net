@@ -6,8 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+_No unreleased changes._
+
+## [v7.0.0] - 2026-12-22
+
 ### Added
 
 - Initial release, with `JpegDecoder` and `JpegEncoder` for handling JPEG data embedded in BLP files.
 
-[Unreleased]: https://github.com/Drake53/War3Net/compare/v6.0.3...HEAD
+[Unreleased]: https://github.com/Drake53/War3Net/compare/v7.0.0...HEAD
+[v7.0.0]: https://github.com/Drake53/War3Net/releases/tag/v7.0.0

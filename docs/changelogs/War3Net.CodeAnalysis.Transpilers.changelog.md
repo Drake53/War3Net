@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 _No unreleased changes._
 
+## [v7.0.0] - 2026-12-22
+
+_No functional changes; version bumped to align with the rest of War3Net's v7.0.0 release._
+
 ## [v6.1.1] - 2026-10-10
 
 ### Added
@@ -231,7 +235,8 @@ _No functional changes; package readme and metadata updated for nuget.org presen
 - `JassToCSharpTranspiler` provides `Transpile` extension methods that convert individual JASS syntax nodes into Roslyn syntax nodes, with `TranspileToEnumHandler` and `CommonEnumTypesProvider` converting `common.j` handle types into C# enums.
 - `JassToLuaTranspiler` provides `TranspileToLua` extension methods that convert JASS syntax nodes into `CSharpLua.LuaAst` nodes, with `TranspileStringConcatenationHandler` handling JASS' `+` operator on strings.
 
-[Unreleased]: https://github.com/Drake53/War3Net/compare/v6.1.1...HEAD
+[Unreleased]: https://github.com/Drake53/War3Net/compare/v7.0.0...HEAD
+[v7.0.0]: https://github.com/Drake53/War3Net/releases/tag/v7.0.0
 [v6.1.1]: https://github.com/Drake53/War3Net/releases/tag/v6.1.1
 [v6.0.2]: https://github.com/Drake53/War3Net/releases/tag/v2026.3.1
 [v6.0.1]: https://github.com/Drake53/War3Net/releases/tag/v2026.2.1

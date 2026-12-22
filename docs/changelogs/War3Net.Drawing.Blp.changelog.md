@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+_No unreleased changes._
+
+## [v7.0.0] - 2026-12-22
+
 ### Breaking Changes
 
 - External dependencies (WPF, JpegLibrary, SixLabors) were replaced by `War3Net.Drawing.Jpeg`.
@@ -179,7 +183,8 @@ _No functional changes; version bumped to align with the rest of War3Net's v6.0.
 
 - Initial release, based on [SereniaBLPLib](https://github.com/WoW-Tools/SereniaBLPLib). `BlpFile` reads BLP1 and BLP2 images (BLP0 is not supported) with JPEG, palettized, and DXT1/DXT3/DXT5 compressed content, and exposes `MipMapCount`, `GetPixels`, `GetSKBitmap`, `GetBitmap` (not available on .NET Standard 1.3), and `GetBitmapSource` (.NET Framework 4.6 only).
 
-[Unreleased]: https://github.com/Drake53/War3Net/compare/v6.0.3...HEAD
+[Unreleased]: https://github.com/Drake53/War3Net/compare/v7.0.0...HEAD
+[v7.0.0]: https://github.com/Drake53/War3Net/releases/tag/v7.0.0
 [v6.0.2]: https://github.com/Drake53/War3Net/releases/tag/v2026.3.1
 [v6.0.1]: https://github.com/Drake53/War3Net/releases/tag/v2026.2.1
 [v6.0.0]: https://github.com/Drake53/War3Net/releases/tag/v2026.1.25
