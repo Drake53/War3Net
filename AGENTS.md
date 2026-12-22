@@ -12,6 +12,7 @@ War3Net is the .NET toolkit for Warcraft III modding (MPQ, BLP, JASS, war3map fi
 
 - Tests run on VSTest with MSTest 3.
 - `-p:ENABLE_FLAKY_TESTS=true` and `-p:ENABLE_ONLINE_TESTS=true` are build-time flags; `--no-build` ignores them.
+- Test the extension with `npm --prefix vscode test`.
 - Do not write low-value tests; prefer data-driven, round-trip, and regression tests.
 
 ## Conventions

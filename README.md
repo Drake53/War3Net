@@ -63,6 +63,8 @@ Three major components are included in War3Net:
 
 [War3Net Toolkit](https://marketplace.visualstudio.com/items?itemName=Drake53.war3net) adds Warcraft III file format support to VS Code, on desktop and web. It currently has a BLP viewer, with more modules planned.
 
+To install the extension from source, run `tools/build-vsix.sh --install`.
+
 ### Packages
 
 Main packages:
