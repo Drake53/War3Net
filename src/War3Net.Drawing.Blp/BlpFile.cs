@@ -139,6 +139,14 @@
             }
         }
 
+        public FileFormatVersion FileFormatVersion => _fileFormatVersion;
+
+        public bool IsJpeg => _formatVersion == FileContent.JPG;
+
+        public byte ColorEncoding => _colorEncoding;
+
+        public uint AlphaDepth => _alphaDepth;
+
         public int Width => _width;
 
         public int Height => _height;
@@ -221,8 +229,8 @@
             var data = GetPixelsPictureData(mipMapLevel);
 
             var scale = (int)Math.Pow(2, mipMapLevel);
-            w = _width / scale;
-            h = _height / scale;
+            w = Math.Max(1, _width / scale);
+            h = Math.Max(1, _height / scale);
 
             // This byte array stores the Pixel-Data
             var pic = GetImageBytes(w, h, data, out var isBgra);
@@ -309,16 +317,16 @@
                 default:
                     return 0xFF;
                 case 1:
-                    {
-                        var b = data[alphaStart + (index / 8)];
-                        return (byte)((b & (0x01 << (index % 8))) == 0 ? 0x00 : 0xff);
-                    }
+                {
+                    var b = data[alphaStart + (index / 8)];
+                    return (byte)((b & (0x01 << (index % 8))) == 0 ? 0x00 : 0xff);
+                }
 
                 case 4:
-                    {
-                        var b = data[alphaStart + (index / 2)];
-                        return (byte)(index % 2 == 0 ? (b & 0x0F) << 4 : b & 0xF0);
-                    }
+                {
+                    var b = data[alphaStart + (index / 2)];
+                    return (byte)(index % 2 == 0 ? (b & 0x0F) << 4 : b & 0xF0);
+                }
 
                 case 8:
                     return data[alphaStart + index];
@@ -352,12 +360,22 @@
                     var flag = (_alphaDepth > 1) ? ((_alphaEncoding == 7) ? DxtDecompression.DxtFlags.DXT5 : DxtDecompression.DxtFlags.DXT3) : DxtDecompression.DxtFlags.DXT1;
                     return DxtDecompression.DecompressImage(w, h, data, flag);
                 case 3:
-                    isBgra = false;
-                    return data;
+                    isBgra = true;
+                    return GetRawPixels(w, h, data);
                 default:
-                    isBgra = false;
-                    return Array.Empty<byte>();
+                    throw new NotSupportedException($"BLP color encoding {_colorEncoding} is not supported.");
             }
+        }
+
+        private static byte[] GetRawPixels(int w, int h, byte[] data)
+        {
+            var length = w * h * 4;
+            if (data.Length < length)
+            {
+                throw new InvalidDataException($"Expected {length} bytes of pixel data, but the mipmap only contains {data.Length} bytes.");
+            }
+
+            return data.AsSpan(0, length).ToArray();
         }
 
         private byte[] GetPixelsPictureData(int mipMapLevel)

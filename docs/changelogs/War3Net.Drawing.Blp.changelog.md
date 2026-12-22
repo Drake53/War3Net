@@ -14,10 +14,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Added .NET 10.0 target framework; the package now targets both .NET 6.0 and .NET 10.0.
+- Added file header properties to `BlpFile`: `FileFormatVersion`, `IsJpeg`, `ColorEncoding`, and `AlphaDepth`.
 
 ### Changed
 
 - `BlpEncoder` now uses the luminance tables for all channels, so output differs at the same `JpegQuality`.
+- `BlpFile.GetPixels` now throws for unknown color encodings and undersized raw pixel data.
+
+### Fixed
+
+- `BlpFile.GetPixels` no longer returns zero-sized images for the smallest mipmaps of non-JPEG textures.
+- `BlpFile.GetPixels` no longer swaps the red and blue channels of BLP2 textures with color encoding 3.
 
 ## [v6.0.2] - 2026-03-01
 
