@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 _No unreleased changes._
 
+## [v7.0.0] - 2026-12-22
+
+_No functional changes; version bumped to align with the rest of War3Net's v7.0.0 release._
+
 ## [v6.1.2] - 2026-10-17
 
 ### Fixed
@@ -507,7 +511,8 @@ _No functional changes; package readme and metadata updated for nuget.org presen
 
 - Initial release. Useful files were moved out of the `War3Net.Build` package into this new package, to reduce dependencies.
 
-[Unreleased]: https://github.com/Drake53/War3Net/compare/v6.1.2...HEAD
+[Unreleased]: https://github.com/Drake53/War3Net/compare/v7.0.0...HEAD
+[v7.0.0]: https://github.com/Drake53/War3Net/releases/tag/v7.0.0
 [v6.1.2]: https://github.com/Drake53/War3Net/releases/tag/v6.1.2
 [v6.1.1]: https://github.com/Drake53/War3Net/releases/tag/v6.1.1
 [v6.1.0]: https://github.com/Drake53/War3Net/releases/tag/v6.1.0
