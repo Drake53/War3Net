@@ -309,16 +309,16 @@
                 default:
                     return 0xFF;
                 case 1:
-                    {
-                        var b = data[alphaStart + (index / 8)];
-                        return (byte)((b & (0x01 << (index % 8))) == 0 ? 0x00 : 0xff);
-                    }
+                {
+                    var b = data[alphaStart + (index / 8)];
+                    return (byte)((b & (0x01 << (index % 8))) == 0 ? 0x00 : 0xff);
+                }
 
                 case 4:
-                    {
-                        var b = data[alphaStart + (index / 2)];
-                        return (byte)(index % 2 == 0 ? (b & 0x0F) << 4 : b & 0xF0);
-                    }
+                {
+                    var b = data[alphaStart + (index / 2)];
+                    return (byte)(index % 2 == 0 ? (b & 0x0F) << 4 : b & 0xF0);
+                }
 
                 case 8:
                     return data[alphaStart + index];
