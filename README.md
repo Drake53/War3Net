@@ -61,7 +61,9 @@ Three major components are included in War3Net:
 
 ### VS Code Extension
 
-*Coming soon™*
+[War3Net Toolkit](https://marketplace.visualstudio.com/items?itemName=Drake53.war3net) adds Warcraft III file format support to VS Code, on desktop and web. It currently has a BLP viewer, with more modules planned.
+
+To install the extension from source, run `tools/build-vsix.sh --install`.
 
 ### Packages
 
@@ -116,11 +118,15 @@ Some of the above packages are based on code from other repositories:
 
 ### Roadmap
 
-Three major initiatives are in progress:
+Four major initiatives are in progress:
 
 **War3Net CLI** — Exposing War3Net's functionality to users outside of the .NET ecosystem.
 - `w3n` CLI exposing commands for MPQ, BLP, MDX, JASS, and more
-- End goals: Full War3Net functionality covered by the CLI • VSCode extension
+- End goals: Full War3Net functionality covered by the CLI
+
+**War3Net Toolkit** — Warcraft III modding support in VS Code.
+- Viewers for BLP, MPQ, MDX, and more
+- End goals: Every War3Net file format supported in the editor
 
 **JASS Language Suite** — Bringing modern IDE tooling to JASS.
 - Fault-tolerant parsing, semantic analysis, LSP support, and a debugger

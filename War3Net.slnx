@@ -34,6 +34,7 @@
     <Project Path="src/War3Net.Runtime.Api.Common/War3Net.Runtime.Api.Common.csproj" />
     <Project Path="src/War3Net.Runtime.Core/War3Net.Runtime.Core.csproj" />
     <Project Path="src/War3Net.Runtime/War3Net.Runtime.csproj" />
+    <Project Path="src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj" />
   </Folder>
   <Folder Name="/submodules/">
     <Project Path="submodules/CSharp.lua/CSharp.lua.CoreSystem/CSharp.lua.CoreSystem.csproj" />

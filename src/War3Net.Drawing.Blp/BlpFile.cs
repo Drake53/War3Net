@@ -162,13 +162,13 @@
         /// <param name="mipMapLevel">The desired MipMap-Level. If the given level is invalid, the smallest available level is chosen.</param>
         /// <param name="w">Contains the width of the image at the chosen <paramref name="mipMapLevel"/>.</param>
         /// <param name="h">Contains the height of the image at the chosen <paramref name="mipMapLevel"/>.</param>
-        /// <param name="bgra">If true, the returned byte array is in BGRA order. Otherwise, it's in RGBA order. Only works for <see cref="FileContent.Direct"/>.</param>
+        /// <param name="bgra">If <see langword="true"/>, the returned byte array is in BGRA order. Otherwise, it's in RGBA order.</param>
         /// <returns>A byte array representing the BLP image.</returns>
         public byte[] GetPixels(int mipMapLevel, out int w, out int h, bool bgra = true)
         {
             switch (_formatVersion)
             {
-                case FileContent.JPG: return GetPixelsJPG(mipMapLevel, out w, out h);
+                case FileContent.JPG: return GetPixelsJPG(mipMapLevel, out w, out h, bgra);
                 case FileContent.Direct: return GetPixelsDirect(mipMapLevel, out w, out h, bgra);
 
                 default:
@@ -176,7 +176,7 @@
             }
         }
 
-        private byte[] GetPixelsJPG(int mipMapLevel, out int w, out int h)
+        private byte[] GetPixelsJPG(int mipMapLevel, out int w, out int h, bool bgra)
         {
             var jpegFileBytes = GetJpegFileBytes(mipMapLevel);
             var decoder = new JpegDecoder(jpegFileBytes);
@@ -188,16 +188,25 @@
             switch (decoder.ComponentCount)
             {
                 case 4:
+                {
+                    if (!bgra)
+                    {
+                        ConvertBetweenRgbAndBgr(samples, 4);
+                    }
+
                     return samples;
+                }
 
                 case 3:
                 {
+                    var firstChannel = bgra ? 0 : 2;
+                    var thirdChannel = bgra ? 2 : 0;
                     var pixels = new byte[4 * w * h];
                     for (var i = 0; i < w * h; i++)
                     {
-                        pixels[(i * 4) + 0] = samples[(i * 3) + 0];
+                        pixels[(i * 4) + firstChannel] = samples[(i * 3) + 0];
                         pixels[(i * 4) + 1] = samples[(i * 3) + 1];
-                        pixels[(i * 4) + 2] = samples[(i * 3) + 2];
+                        pixels[(i * 4) + thirdChannel] = samples[(i * 3) + 2];
                         pixels[(i * 4) + 3] = 0xFF;
                     }
 
