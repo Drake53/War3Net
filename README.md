@@ -116,11 +116,15 @@ Some of the above packages are based on code from other repositories:
 
 ### Roadmap
 
-Three major initiatives are in progress:
+Four major initiatives are in progress:
 
 **War3Net CLI** — Exposing War3Net's functionality to users outside of the .NET ecosystem.
 - `w3n` CLI exposing commands for MPQ, BLP, MDX, JASS, and more
-- End goals: Full War3Net functionality covered by the CLI • VSCode extension
+- End goals: Full War3Net functionality covered by the CLI
+
+**War3Net Toolkit** — Warcraft III modding support in VS Code.
+- Viewers for BLP, MPQ, MDX, and more
+- End goals: Every War3Net file format supported in the editor
 
 **JASS Language Suite** — Bringing modern IDE tooling to JASS.
 - Fault-tolerant parsing, semantic analysis, LSP support, and a debugger
