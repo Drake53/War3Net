@@ -64,7 +64,7 @@ jobs:
       if: steps.extension.outputs.is_new == 'true'
       working-directory: vscode
       run: |
-        dotnet workload install wasm-tools
+        dotnet workload restore ../src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj
         npm run package:publish
 
     - name: Determine release version and notes
