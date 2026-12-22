@@ -36,6 +36,9 @@ v7 includes breaking changes in `War3Net.Drawing.Blp`:
 
 `BlpEncoder` output also differs from v6 at the same `JpegQuality`.
 
+There is also a breaking change in `War3Net.Build.Core`:
+- `GameBuild` no longer has a public constructor; use `GameBuildsProvider` to get instances
+
 ---
 
 Questions or feedback? [Open an issue](https://github.com/Drake53/War3Net/issues).

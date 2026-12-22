@@ -10,7 +10,13 @@ _No unreleased changes._
 
 ## [v7.0.0] - 2026-12-22
 
-_No functional changes; version bumped to align with the rest of War3Net's v7.0.0 release._
+### Breaking Changes
+
+- Removed the public parameterless constructor of `GameBuild`; use `GameBuildsProvider` to get instances.
+
+### Changed
+
+- Added a package dependency on `System.Text.Json` v8.0.6.
 
 ## [v6.1.2] - 2026-10-17
 
