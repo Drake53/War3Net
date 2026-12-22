@@ -221,8 +221,8 @@
             var data = GetPixelsPictureData(mipMapLevel);
 
             var scale = (int)Math.Pow(2, mipMapLevel);
-            w = _width / scale;
-            h = _height / scale;
+            w = Math.Max(1, _width / scale);
+            h = Math.Max(1, _height / scale);
 
             // This byte array stores the Pixel-Data
             var pic = GetImageBytes(w, h, data, out var isBgra);
@@ -352,12 +352,22 @@
                     var flag = (_alphaDepth > 1) ? ((_alphaEncoding == 7) ? DxtDecompression.DxtFlags.DXT5 : DxtDecompression.DxtFlags.DXT3) : DxtDecompression.DxtFlags.DXT1;
                     return DxtDecompression.DecompressImage(w, h, data, flag);
                 case 3:
-                    isBgra = false;
-                    return data;
+                    isBgra = true;
+                    return GetRawPixels(w, h, data);
                 default:
-                    isBgra = false;
-                    return Array.Empty<byte>();
+                    throw new NotSupportedException($"BLP color encoding {_colorEncoding} is not supported.");
             }
+        }
+
+        private static byte[] GetRawPixels(int w, int h, byte[] data)
+        {
+            var length = w * h * 4;
+            if (data.Length < length)
+            {
+                throw new InvalidDataException($"Expected {length} bytes of pixel data, but the mipmap only contains {data.Length} bytes.");
+            }
+
+            return data.AsSpan(0, length).ToArray();
         }
 
         private byte[] GetPixelsPictureData(int mipMapLevel)
