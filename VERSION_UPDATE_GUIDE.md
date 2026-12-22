@@ -37,6 +37,10 @@ Versions that are only pending in `Directory.Packages.props` (not yet on NuGet.o
 
 Use `--skip-nuget-check` to skip the NuGet.org queries (e.g. offline). This risks assigning an already-published version, which breaks release tagging.
 
-### AI Instruction Example
+## VS Code Extension
 
-Update the package versions in this solution by determining the changes since the last release and then running the script.
+The script does not update the VS Code extension. Set its version with npm, which updates both `package.json` and `package-lock.json`:
+
+```bash
+cd vscode && npm version <version> --no-git-tag-version
+```
