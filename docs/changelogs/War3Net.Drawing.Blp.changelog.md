@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Added .NET 10.0 target framework; the package now targets both .NET 6.0 and .NET 10.0.
+- Added file header properties to `BlpFile`: `FileFormatVersion`, `IsJpeg`, `ColorEncoding`, and `AlphaDepth`.
 
 ### Changed
 

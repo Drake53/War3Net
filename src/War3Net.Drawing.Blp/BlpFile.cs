@@ -139,6 +139,14 @@
             }
         }
 
+        public FileFormatVersion FileFormatVersion => _fileFormatVersion;
+
+        public bool IsJpeg => _formatVersion == FileContent.JPG;
+
+        public byte ColorEncoding => _colorEncoding;
+
+        public uint AlphaDepth => _alphaDepth;
+
         public int Width => _width;
 
         public int Height => _height;
