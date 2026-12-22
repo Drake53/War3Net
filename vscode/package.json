@@ -2,7 +2,7 @@
   "name": "war3net",
   "displayName": "War3Net Toolkit",
   "description": "Warcraft III modding support, powered by War3Net.",
-  "version": "0.1.0",
+  "version": "7.0.0",
   "publisher": "Drake53",
   "license": "MIT",
   "repository": {
