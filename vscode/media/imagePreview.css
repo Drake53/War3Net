@@ -1,0 +1,127 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    color: var(--vscode-foreground);
+}
+
+#toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+#level,
+#toolbar label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#toolbar button {
+    padding: 2px 8px;
+    border: none;
+    border-radius: 2px;
+    color: var(--vscode-button-secondaryForeground);
+    background: var(--vscode-button-secondaryBackground);
+    cursor: pointer;
+}
+
+#toolbar button:hover:enabled {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+#toolbar button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+#level-dropdown {
+    position: relative;
+}
+
+#level-button::after {
+    content: '\25BE';
+    margin-left: 6px;
+}
+
+#level-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+    min-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--vscode-dropdown-border);
+    list-style: none;
+    white-space: nowrap;
+    color: var(--vscode-dropdown-foreground);
+    background: var(--vscode-dropdown-background);
+    cursor: pointer;
+    user-select: none;
+}
+
+#level-list li {
+    padding: 2px 8px;
+}
+
+#level-list li:hover {
+    background: var(--vscode-list-hoverBackground);
+}
+
+#level-list li[aria-selected='true'] {
+    color: var(--vscode-list-activeSelectionForeground);
+    background: var(--vscode-list-activeSelectionBackground);
+}
+
+#level-list li[aria-disabled='true'] {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+#zoom {
+    min-width: 4ch;
+    text-align: right;
+}
+
+#details {
+    margin-left: auto;
+    color: var(--vscode-descriptionForeground);
+}
+
+#viewport {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+#canvas {
+    flex: none;
+    margin: auto;
+    background: repeating-conic-gradient(#808080 0% 25%, #b0b0b0 0% 50%) 0 0 / 16px 16px;
+}
+
+#canvas.pixelated {
+    image-rendering: pixelated;
+}
+
+#error {
+    padding: 12px;
+    color: var(--vscode-errorForeground);
+}
+
+[hidden] {
+    display: none !important;
+}

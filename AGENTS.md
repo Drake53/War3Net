@@ -2,7 +2,7 @@
 
 ## Overview
 
-War3Net is the .NET toolkit for Warcraft III modding (MPQ, BLP, JASS, war3map files, and more). Libraries are published as NuGet packages. The project targets .NET 6.0 and .NET 10.0 with C# 10.
+War3Net is the .NET toolkit for Warcraft III modding (MPQ, BLP, JASS, war3map files, and more). Libraries are published as NuGet packages, and `vscode/` as a VS Code extension. The project targets .NET 6.0 and .NET 10.0 with C# 10.
 
 ## Commands
 

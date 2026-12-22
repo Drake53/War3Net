@@ -1,0 +1,59 @@
+{
+  "name": "war3net",
+  "displayName": "War3Net Toolkit",
+  "description": "Warcraft III modding support, powered by War3Net.",
+  "version": "0.1.0",
+  "publisher": "Drake53",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Drake53/War3Net.git",
+    "directory": "vscode"
+  },
+  "icon": "war3net-icon.png",
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "blp",
+    "modding",
+    "warcraft3",
+    "wc3"
+  ],
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "main": "./src/extension.js",
+  "browser": "./src/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "war3net.blpViewer",
+        "displayName": "BLP Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.blp"
+          }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "build:local": "dotnet publish ../src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj -c Release -o wasm -clp:ErrorsOnly --tl:off -v q",
+    "build:publish": "dotnet publish ../src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj -p:PUBLISH=true -c Release -o wasm -clp:ErrorsOnly --tl:off -v q",
+    "package:local": "npm run build:local && vsce package --no-dependencies",
+    "package:publish": "npm run build:publish && vsce package --no-dependencies",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  }
+}

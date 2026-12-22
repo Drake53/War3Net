@@ -342,3 +342,9 @@ healthchecksdb
 # Local Test Data
 /tests/*/TestData/Local
 /tests/*/TestData/WebCache
+
+# VS Code Extension
+/vscode/LICENSE
+/vscode/war3net-icon.png
+/vscode/wasm/
+/vscode/*.vsix
