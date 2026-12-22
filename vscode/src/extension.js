@@ -1,109 +1,6 @@
 const vscode = require('vscode');
 
-const IsNode = typeof process === 'object' && typeof process.versions?.node === 'string';
 const ReloadDelayMilliseconds = 200;
-
-function startProcess(scriptUri, onMessage, onStop) {
-    const { fork } = require('node:child_process');
-    const child = fork(scriptUri.fsPath, {
-        env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
-        execArgv: [],
-        serialization: 'advanced',
-        stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
-    });
-    child.on('message', onMessage);
-    child.on('error', onStop);
-    child.on('exit', onStop);
-
-    return {
-        post: message => child.send(message),
-        stop: () => child.kill(),
-    };
-}
-
-function startWebWorker(scriptUri, onMessage, onStop) {
-    const worker = new Worker(scriptUri.toString());
-    worker.onmessage = ({ data }) => onMessage(data);
-    worker.onerror = onStop;
-
-    return {
-        post: message => worker.postMessage(message),
-        stop: () => {
-            worker.terminate();
-            onStop();
-        },
-    };
-}
-
-class ImageDecoder {
-    constructor(extensionUri) {
-        this._scriptUri = vscode.Uri.joinPath(extensionUri, 'src', 'decoderHost.js');
-        this._frameworkUri = vscode.Uri.joinPath(extensionUri, 'wasm', 'wwwroot', '_framework');
-        this._host = null;
-        this._lastRequestId = 0;
-        this._listeners = new Map();
-    }
-
-    start() {
-        this._host ??= this._startHost();
-    }
-
-    decode(request, onMessage, abortSignal) {
-        this.start();
-
-        const requestId = ++this._lastRequestId;
-        this._listeners.set(requestId, onMessage);
-        this._host.post({ requestId, ...request });
-
-        abortSignal.addEventListener('abort', () => {
-            if (this._listeners.delete(requestId)) {
-                this._host.post({ cancelledRequestId: requestId });
-            }
-        });
-    }
-
-    dispose() {
-        this._host?.stop();
-    }
-
-    _startHost() {
-        const handleMessage = ({ requestId, message, isFatal }) => {
-            if (this._host !== host) {
-                return;
-            }
-
-            const listener = this._listeners.get(requestId);
-            if (message.type === 'done' || message.type === 'error') {
-                this._listeners.delete(requestId);
-            }
-
-            listener?.(message);
-
-            if (isFatal) {
-                host.stop();
-            }
-        };
-
-        const handleStop = () => {
-            if (this._host !== host) {
-                return;
-            }
-
-            const abandonedListeners = [...this._listeners.values()];
-            this._listeners.clear();
-            this._host = null;
-
-            for (const listener of abandonedListeners) {
-                listener({ type: 'error', errorMessage: 'The image decoder stopped unexpectedly.' });
-            }
-        };
-
-        const host = (IsNode ? startProcess : startWebWorker)(this._scriptUri, handleMessage, handleStop);
-        host.post({ frameworkUrl: this._frameworkUri.toString() });
-
-        return host;
-    }
-}
 
 class ImagePreviewProvider {
     static ViewType = 'war3net.blpViewer';
@@ -224,8 +121,12 @@ class ImagePreviewProvider {
     }
 }
 
-function activate(context) {
-    const imageDecoder = new ImageDecoder(context.extensionUri);
+async function activate(context) {
+    const { ImageDecoder } = await import(vscode.Uri.joinPath(context.extensionUri, 'src', 'imageDecoder.js').toString());
+    const imageDecoder = new ImageDecoder(
+        vscode.Uri.joinPath(context.extensionUri, 'src', 'decoderHost.js'),
+        vscode.Uri.joinPath(context.extensionUri, 'wasm', 'wwwroot', '_framework'),
+    );
 
     context.subscriptions.push(
         imageDecoder,

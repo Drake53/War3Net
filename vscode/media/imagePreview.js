@@ -1,7 +1,5 @@
-import { getZoomedScrollOffset } from './zoom.js';
+import { getNextZoomLevel, getPreviousZoomLevel, getZoomedScrollOffset, MaximumZoom, MinimumZoom } from './zoom.js';
 
-const MinimumZoom = 1 / 16;
-const MaximumZoom = 64;
 const MaximumWheelDelta = 25;
 const PinchDeltaScale = 100;
 
@@ -22,6 +20,7 @@ const state = { level: 0, zoom: null, showAlpha: true, ...vscode.getState() };
 let image = null;
 let incomingImage = null;
 let latestFileId = 0;
+let panPosition = null;
 
 function updateState(changes) {
     Object.assign(state, changes);
@@ -44,6 +43,7 @@ function applyZoom() {
     canvas.style.width = `${width * zoom}px`;
     canvas.style.height = `${height * zoom}px`;
     canvas.classList.toggle('pixelated', zoom > 1);
+    canvas.classList.toggle('pannable', viewport.scrollWidth > viewport.clientWidth || viewport.scrollHeight > viewport.clientHeight);
     zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
 }
 
@@ -56,10 +56,10 @@ function measureAxes() {
     };
 }
 
-function zoomBy(factor, anchor) {
+function zoomTo(zoom, anchor) {
     const before = measureAxes();
 
-    updateState({ zoom: Math.min(MaximumZoom, Math.max(MinimumZoom, getZoom() * factor)) });
+    updateState({ zoom });
     applyZoom();
 
     const after = measureAxes();
@@ -69,8 +69,9 @@ function zoomBy(factor, anchor) {
 
 function zoomAt(event, factor) {
     const { left, top } = viewport.getBoundingClientRect();
+    const zoom = Math.min(MaximumZoom, Math.max(MinimumZoom, getZoom() * factor));
 
-    zoomBy(factor, { x: event.clientX - left, y: event.clientY - top });
+    zoomTo(zoom, { x: event.clientX - left, y: event.clientY - top });
 }
 
 function draw() {
@@ -223,8 +224,8 @@ alphaCheckbox.addEventListener('change', () => {
     draw();
 });
 
-document.getElementById('zoom-in').addEventListener('click', () => zoomBy(2));
-document.getElementById('zoom-out').addEventListener('click', () => zoomBy(1 / 2));
+document.getElementById('zoom-in').addEventListener('click', () => zoomTo(getNextZoomLevel(getZoom())));
+document.getElementById('zoom-out').addEventListener('click', () => zoomTo(getPreviousZoomLevel(getZoom())));
 document.getElementById('zoom-fit').addEventListener('click', () => {
     updateState({ zoom: null });
     applyZoom();
@@ -237,6 +238,21 @@ viewport.addEventListener('wheel', event => {
         zoomAt(event, Math.exp(-delta / PinchDeltaScale));
     }
 }, { passive: false });
+
+canvas.addEventListener('pointerdown', event => {
+    if (event.button === 0 && event.pointerType === 'mouse') {
+        canvas.setPointerCapture(event.pointerId);
+        panPosition = { x: event.clientX, y: event.clientY };
+    }
+});
+
+canvas.addEventListener('pointermove', event => {
+    if (canvas.hasPointerCapture(event.pointerId)) {
+        viewport.scrollLeft += panPosition.x - event.clientX;
+        viewport.scrollTop += panPosition.y - event.clientY;
+        panPosition = { x: event.clientX, y: event.clientY };
+    }
+});
 
 window.addEventListener('resize', () => {
     if (image) {

@@ -105,6 +105,7 @@ body {
     flex: 1;
     min-height: 0;
     overflow: auto;
+    user-select: none;
 }
 
 #canvas {
@@ -115,6 +116,14 @@ body {
 
 #canvas.pixelated {
     image-rendering: pixelated;
+}
+
+#canvas.pannable {
+    cursor: grab;
+}
+
+#canvas.pannable:active {
+    cursor: grabbing;
 }
 
 #error {

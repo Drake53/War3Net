@@ -51,6 +51,7 @@
     "build:publish": "dotnet publish ../src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj -p:PUBLISH=true -c Release -o wasm -clp:ErrorsOnly --tl:off -v q",
     "package:local": "npm run build:local && vsce package --no-dependencies",
     "package:publish": "npm run build:publish && vsce package --no-dependencies",
+    "pretest": "npm run build:local",
     "test": "node --test"
   },
   "devDependencies": {
