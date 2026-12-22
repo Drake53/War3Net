@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added .NET 10.0 target framework; the package now targets both .NET 6.0 and .NET 10.0.
 
+### Changed
+
+- Updated `System.Drawing.Common` from v6.0.0 to v8.0.34.
+
 ## [v6.0.2] - 2026-03-01
 
 ### Breaking Changes
