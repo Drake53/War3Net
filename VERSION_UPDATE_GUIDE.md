@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `tools/update-versions.sh` script automates the process of updating package versions in `Directory.Packages.props` based on semantic versioning (semver) principles. It automatically determines cascading version bumps for dependent packages.
+The `tools/update-versions.sh` script automates the process of updating package versions in `Directory.Packages.props` and the extension's `package.json` based on semantic versioning (semver) principles. It automatically determines cascading version bumps for dependent packages.
 
 ## Usage
 
@@ -36,11 +36,3 @@ GitHub releases are tagged with the highest version published in that release. T
 Versions that are only pending in `Directory.Packages.props` (not yet on NuGet.org) are not skipped, so packages bumped before the same release may share a version.
 
 Use `--skip-nuget-check` to skip the NuGet.org queries (e.g. offline). This risks assigning an already-published version, which breaks release tagging.
-
-## VS Code Extension
-
-The script does not update the VS Code extension. Set its version with npm, which updates both `package.json` and `package-lock.json`:
-
-```bash
-cd vscode && npm version <version> --no-git-tag-version
-```

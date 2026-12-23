@@ -6,6 +6,8 @@ set -e
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PACKAGES_PROPS_FILE="$REPO_ROOT/Directory.Packages.props"
+EXTENSION_PACKAGE_ID="War3Net.Toolkit.Wasm"
+EXTENSION_PROJECT_PATH="src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj"
 
 cd "$REPO_ROOT"
 
@@ -71,6 +73,15 @@ update_version_in_props() {
     sed -i "s|\(Include=\"$package_id\" Version=\"\)[^\"]*\(\"\)|\1$new_version\2|" "$PACKAGES_PROPS_FILE"
 
     echo "Updated $package_id to $new_version"
+}
+
+update_extension_version() {
+    local extension_version
+    extension_version=$(get_current_version "$EXTENSION_PACKAGE_ID") || exit 1
+
+    npm --prefix "$REPO_ROOT/vscode" version "$extension_version" --no-git-tag-version --allow-same-version > /dev/null
+
+    echo "Set VS Code extension version to $extension_version"
 }
 
 # Set of versions already published to NuGet.org by ANY publishable package.
@@ -161,7 +172,7 @@ declare -A project_package_id_cache
 
 # Preload all project dependencies to avoid repeated dotnet calls
 preload_all_dependencies() {
-    local projects=$(get_all_projects)
+    local projects=$(get_versioned_projects)
     while IFS= read -r project_path; do
         if [ -n "$project_path" ] && [ -z "${project_dependencies_cache[$project_path]}" ]; then
             local deps_array=()
@@ -227,12 +238,17 @@ get_all_projects() {
     grep '\.csproj"' "$REPO_ROOT/War3NetPublish.slnf" | sed 's/.*"\(.*\)".*/\1/' | sed 's/\\/\//g'
 }
 
+get_versioned_projects() {
+    get_all_projects
+    echo "$EXTENSION_PROJECT_PATH"
+}
+
 # Find projects that depend on a given project
 get_dependent_projects() {
     local target_project=$1
     local dependents=""
 
-    local projects=$(get_all_projects)
+    local projects=$(get_versioned_projects)
     while IFS= read -r project_path; do
         if [ -n "$project_path" ]; then
             local deps=$(get_project_dependencies "$project_path")
@@ -383,7 +399,8 @@ echo "Processing updates: $DIRECT_UPDATES"
 
 # Process updates recursively
 update_versions_recursive
+update_extension_version
 
 echo ""
 echo "=== Version Update Complete ==="
-echo "All version updates have been applied to Directory.Packages.props"
+echo "All version updates have been applied to Directory.Packages.props and the VS Code extension"
