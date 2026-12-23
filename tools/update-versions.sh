@@ -255,7 +255,7 @@ get_dependent_projects() {
     while IFS= read -r project_path; do
         if [ -n "$project_path" ]; then
             local deps=$(get_project_dependencies "$project_path")
-            if echo "$deps" | grep -q "\b$target_project\b"; then
+            if [[ " $deps " == *" $target_project "* ]]; then
                 local package_id=$(get_project_package_id "$project_path")
                 if [ -n "$package_id" ] && [[ "$package_id" == War3Net* ]]; then
                     dependents="$dependents$package_id;"
