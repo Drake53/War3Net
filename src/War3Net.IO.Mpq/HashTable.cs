@@ -212,7 +212,7 @@
 
                 for (var i = 0; i < hashCollisions; i++)
                 {
-                    var j = (startIndex + 1) & _mask;
+                    var j = (startIndex + i) & _mask;
                     if (_hashes[j].IsEmpty)
                     {
                         _hashes[j] = MpqHash.DELETED;

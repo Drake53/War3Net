@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Fixed
+
+- A file added with hash collisions now gets a deleted entry in every empty slot between its home slot and its own. Only the slot after the home slot was marked.
 
 ## [v7.0.0] - 2026-12-22
 
