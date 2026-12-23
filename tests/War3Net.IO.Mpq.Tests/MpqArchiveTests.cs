@@ -213,6 +213,23 @@
             Assert.AreEqual((uint)(stream.Length - preArchiveDataLength), reader.ReadUInt32(), "Archive size");
         }
 
+        [DataTestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void TestHeaderIsIndependentOfPreArchiveData(bool archiveBeforeTables)
+        {
+            const uint headerOffset = 512;
+            const uint fileArchiveSize = 100;
+
+            var expected = new MpqHeader(0, fileArchiveSize, 16, 2, BlockSize, archiveBeforeTables);
+            var actual = new MpqHeader(headerOffset, headerOffset + fileArchiveSize, 16, 2, BlockSize, archiveBeforeTables);
+
+            Assert.AreEqual(expected.DataOffset, actual.DataOffset);
+            Assert.AreEqual(expected.ArchiveSize, actual.ArchiveSize);
+            Assert.AreEqual(expected.HashTableOffset, actual.HashTableOffset);
+            Assert.AreEqual(expected.BlockTableOffset, actual.BlockTableOffset);
+        }
+
         [TestMethod]
         public void TestDeleteFile()
         {
