@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Fixed
+
+- `MpqArchive.Create` now marks every empty hash table slot from a file's home slot up to its own as deleted when the file is added with hash collisions (`MpqFile.New` with `hashCollisions`). Only the slot after the home slot was marked.
 
 ## [v7.0.0] - 2026-12-22
 

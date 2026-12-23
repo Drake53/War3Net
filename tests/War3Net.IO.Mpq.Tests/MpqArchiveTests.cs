@@ -194,6 +194,30 @@
         }
 
         [TestMethod]
+        public void TestHashCollisionSlotsAreMarkedDeleted()
+        {
+            const string fileName = "a.txt";
+            const uint hashCollisions = 3;
+            const ushort hashTableSize = 16;
+            const uint mask = hashTableSize - 1;
+            var createOptions = new MpqArchiveCreateOptions { BlockSize = BlockSize, HashTableSize = hashTableSize, ListFileCreateMode = MpqFileCreateMode.None, AttributesCreateMode = MpqFileCreateMode.None };
+
+            var homeIndex = MpqHash.GetIndex(fileName, mask);
+            var hash = new MpqHash(fileName, mask, MpqLocale.Neutral, 0);
+            var mpqFile = MpqFile.New(new MemoryStream(new byte[] { 1, 2, 3 }), hash, (homeIndex + hashCollisions) & mask, hashCollisions);
+
+            using var stream = new MemoryStream();
+            using var archive = MpqArchive.Create(stream, new[] { mpqFile }, createOptions);
+
+            for (var i = 0u; i < hashCollisions; i++)
+            {
+                Assert.IsTrue(archive.HashTable[(homeIndex + i) & mask].IsDeleted, $"Slot {i} after the home slot is not marked as deleted.");
+            }
+
+            Assert.AreEqual(hash.Name, archive.HashTable[(homeIndex + hashCollisions) & mask].Name);
+        }
+
+        [TestMethod]
         public void TestDeleteFile()
         {
             var inputArchivePath = TestDataProvider.GetPath("Maps/NewLuaMap.w3m");
