@@ -35,8 +35,9 @@
             if (archiveBeforeTables)
             {
                 // MPQ contents are in order: header, archive, HT, BT
-                DataOffset = Size - headerOffset;
-                ArchiveSize = Size + fileArchiveSize + hashTableSize + blockTableSize;
+                // Note that fileArchiveSize includes the bytes before the header.
+                DataOffset = Size;
+                ArchiveSize = Size + fileArchiveSize + hashTableSize + blockTableSize - headerOffset;
                 MpqVersion = 0;
                 BlockSize = blockSize;
                 HashTableOffset = Size + fileArchiveSize - headerOffset;

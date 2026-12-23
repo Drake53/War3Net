@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Fixed
+
+- An archive created after existing bytes in the stream, such as the 512-byte `HM3W` block of a map, now has the correct header size and archive size. The header size was 32 minus the number of bytes before the header, and the archive size included those bytes.
 
 ## [v7.0.0] - 2026-12-22
 

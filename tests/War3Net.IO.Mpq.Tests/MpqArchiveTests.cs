@@ -193,6 +193,26 @@
             Assert.IsFalse(rebuilt.FileExists(junk));
         }
 
+        [DataTestMethod]
+        [DataRow(0)]
+        [DataRow(512)]
+        [DataRow(1024)]
+        public void TestHeaderSizesWithPreArchiveData(int preArchiveDataLength)
+        {
+            var createOptions = new MpqArchiveCreateOptions { BlockSize = BlockSize };
+
+            using var stream = new MemoryStream();
+            stream.Write(new byte[preArchiveDataLength]);
+            MpqArchive.Create(stream, new[] { MpqFile.New(new MemoryStream(new byte[] { 1, 2, 3 }), "a.txt") }, createOptions, leaveOpen: true).Dispose();
+
+            stream.Position = preArchiveDataLength;
+            using var reader = new BinaryReader(stream);
+
+            Assert.AreEqual(MpqHeader.MpqId, reader.ReadUInt32());
+            Assert.AreEqual(MpqHeader.Size, reader.ReadUInt32(), "Header size");
+            Assert.AreEqual((uint)(stream.Length - preArchiveDataLength), reader.ReadUInt32(), "Archive size");
+        }
+
         [TestMethod]
         public void TestDeleteFile()
         {
