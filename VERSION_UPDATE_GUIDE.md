@@ -24,6 +24,10 @@ The most significant unreleased entry of a package determines its version bump:
 
 The script moves the unreleased entries to a new version section with today's date, and lists updated War3Net dependencies under `### Changed`.
 
+### Submodule
+
+CSharpLua packages are versioned and tagged (`vx.y.z`) in the submodule. The script copies their versions to `Directory.Packages.props`, and leaves their changelog entries unreleased until the submodule version changes.
+
 ### Published Version Skipping
 
 GitHub releases are tagged with the highest version published in that release. To keep these tags unique, the script queries NuGet.org and never assigns a version that was previously published by *any* publishable package: after the semver bump, it patch-increments past any taken version. For example, if package A already published 1.0.1, a patch bump of package B from 1.0.0 lands on 1.0.2.

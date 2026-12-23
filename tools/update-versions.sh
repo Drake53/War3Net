@@ -10,6 +10,7 @@ EXTENSION_PACKAGE_ID="War3Net.Toolkit.Wasm"
 EXTENSION_PROJECT_PATH="src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj"
 CHANGELOGS_DIRECTORY="$REPO_ROOT/docs/changelogs"
 REPOSITORY_URL="https://github.com/Drake53/War3Net"
+SUBMODULE_REPOSITORY_URL="https://github.com/Drake53/CSharp.lua"
 NO_UNRELEASED_CHANGES="_No unreleased changes._"
 
 cd "$REPO_ROOT"
@@ -337,7 +338,27 @@ determine_version_bumps() {
 
 declare -A previous_versions
 declare -A new_versions
+declare -A submodule_versions
 release_version=""
+
+sync_submodule_updates() {
+    local project_path package_id version
+
+    while IFS= read -r project_path; do
+        [[ "$project_path" == submodules/* ]] || continue
+
+        package_id=$(get_project_package_id "$project_path")
+        version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$project_path")
+        submodule_versions["$package_id"]="$version"
+
+        if [ "$version" == "$(get_current_version "$package_id")" ]; then
+            DIRECT_UPDATES=$(grep -v "^$package_id:" <<< "$DIRECT_UPDATES" || true)
+        elif ! grep -q "^$package_id:" <<< "$DIRECT_UPDATES"; then
+            echo "Error: No unreleased changes found for $package_id v$version in $CHANGELOGS_DIRECTORY"
+            exit 1
+        fi
+    done <<< "$(get_all_projects)"
+}
 
 get_unreleased_updates() {
     awk -v placeholder="$NO_UNRELEASED_CHANGES" '
@@ -352,7 +373,7 @@ get_unreleased_updates() {
 }
 
 update_changelogs() {
-    local project_path package_id dependency_id entries changelog_path updated_changelog
+    local project_path package_id dependency_id entries url tag changelog_path updated_changelog
 
     while IFS= read -r project_path; do
         package_id=$(get_project_package_id "$project_path")
@@ -365,9 +386,16 @@ update_changelogs() {
             fi
         done
 
+        url="$REPOSITORY_URL"
+        tag="v$release_version"
+        if [[ "$project_path" == submodules/* ]]; then
+            url="$SUBMODULE_REPOSITORY_URL"
+            tag="v${new_versions[$package_id]}"
+        fi
+
         changelog_path="$CHANGELOGS_DIRECTORY/$package_id.changelog.md"
-        updated_changelog=$(awk -v version="v${new_versions[$package_id]}" -v tag="v$release_version" -v date="$(date +%F)" \
-            -v entries="$entries" -v placeholder="$NO_UNRELEASED_CHANGES" -v url="$REPOSITORY_URL" '
+        updated_changelog=$(awk -v version="v${new_versions[$package_id]}" -v tag="$tag" -v date="$(date +%F)" \
+            -v entries="$entries" -v placeholder="$NO_UNRELEASED_CHANGES" -v url="$url" '
             /^## \[Unreleased\]/ { print $0 "\n\n" placeholder "\n\n## [" version "] - " date; next }
             $0 == placeholder { print "### Changed\n\n" entries; entries = ""; next }
             entries && /^### Changed/ { print $0 "\n\n" entries; entries = ""; getline; next }
@@ -376,7 +404,7 @@ update_changelogs() {
             { print }
         ' "$changelog_path")
         printf '%s\n' "$updated_changelog" > "$changelog_path"
-    done <<< "$(get_all_projects)"
+    done <<< "$(get_versioned_projects)"
 }
 
 # Main function to process version updates
@@ -403,17 +431,21 @@ update_versions_recursive() {
 
             local current_version new_version
             current_version=$(get_current_version "$package_id") || exit 1
-            new_version=$(increment_version "$current_version" "$change_type") || exit 1
-            new_version=$(find_available_version "$new_version")
+            new_version="${submodule_versions[$package_id]}"
+            if [ -z "$new_version" ]; then
+                new_version=$(increment_version "$current_version" "$change_type") || exit 1
+                new_version=$(find_available_version "$new_version")
+            fi
 
             update_version_in_props "$package_id" "$new_version"
             previous_versions["$package_id"]="$current_version"
             new_versions["$package_id"]="$new_version"
-            if [ -f "$CHANGELOGS_DIRECTORY/$package_id.changelog.md" ]; then
+            if [ "$package_id" != "$EXTENSION_PACKAGE_ID" ]; then
                 release_version=$(printf '%s\n' "$release_version" "$new_version" | sort -V | tail -n1)
             fi
         fi
     done <<< "$bump_list"
+    release_version="${release_version:-${new_versions[$EXTENSION_PACKAGE_ID]}}"
 
     update_changelogs
 }
@@ -432,6 +464,7 @@ elif [ $# -gt 0 ]; then
 fi
 
 DIRECT_UPDATES=$(get_unreleased_updates)
+sync_submodule_updates
 if [ -z "$DIRECT_UPDATES" ]; then
     echo "Error: No unreleased changes found in $CHANGELOGS_DIRECTORY"
     exit 1

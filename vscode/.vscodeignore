@@ -1,8 +1,9 @@
 **
+!CHANGELOG.md
+!LICENSE
+!media/**
 !package.json
 !README.md
 !src/**
-!media/**
-!LICENSE
 !war3net-icon.png
 !wasm/wwwroot/_framework/**
