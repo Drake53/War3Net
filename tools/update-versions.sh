@@ -1,13 +1,16 @@
 #!/bin/bash
 set -e
 
-# Script to update package versions in Directory.Packages.props based on semver
-# Usage: ./tools/update-versions.sh "package1:breaking,package2:feature,package3:fix"
+# Script to update the package versions, changelogs, and VS Code extension version based on the unreleased changelog entries
+# Usage: ./tools/update-versions.sh [--skip-nuget-check]
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PACKAGES_PROPS_FILE="$REPO_ROOT/Directory.Packages.props"
 EXTENSION_PACKAGE_ID="War3Net.Toolkit.Wasm"
 EXTENSION_PROJECT_PATH="src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj"
+CHANGELOGS_DIRECTORY="$REPO_ROOT/docs/changelogs"
+REPOSITORY_URL="https://github.com/Drake53/War3Net"
+NO_UNRELEASED_CHANGES="_No unreleased changes._"
 
 cd "$REPO_ROOT"
 
@@ -266,24 +269,16 @@ get_dependent_projects() {
 
 # Determine version bumps for all affected projects
 determine_version_bumps() {
-    preload_all_dependencies
-
     declare -A version_bumps
     declare -A processed
     local updates_made=true
     local max_iterations=10
     local iteration=0
 
-    # Apply direct updates from user input
-    if [ -n "$DIRECT_UPDATES" ]; then
-        IFS=',' read -ra UPDATE_PAIRS <<< "$DIRECT_UPDATES"
-        for pair in "${UPDATE_PAIRS[@]}"; do
-            IFS=':' read -ra PARTS <<< "$pair"
-            local package_id="${PARTS[0]}"
-            local change_type="${PARTS[1]}"
-            version_bumps["$package_id"]="$change_type"
-        done
-    fi
+    local package_id change_type
+    while IFS=':' read -r package_id change_type; do
+        version_bumps["$package_id"]="$change_type"
+    done <<< "$DIRECT_UPDATES"
 
     # Determine cascading version bumps
     while [ "$updates_made" = true ] && [ $iteration -lt $max_iterations ]; do
@@ -340,9 +335,55 @@ determine_version_bumps() {
     done
 }
 
+declare -A previous_versions
+declare -A new_versions
+release_version=""
+
+get_unreleased_updates() {
+    awk -v placeholder="$NO_UNRELEASED_CHANGES" '
+        FNR == 1 { package = FILENAME; gsub(/.*\/|\.changelog\.md$/, "", package) }
+        /^## \[|^\[Unreleased\]:/ { unreleased = /^## \[Unreleased\]/; next }
+        !unreleased || !NF || $0 == placeholder { next }
+        /^### Breaking Changes/ { changes[package] = "breaking" }
+        /^### Added/ && changes[package] != "breaking" { changes[package] = "feature" }
+        !changes[package] { changes[package] = "fix" }
+        END { for (package in changes) print package ":" changes[package] }
+    ' "$CHANGELOGS_DIRECTORY"/*.changelog.md
+}
+
+update_changelogs() {
+    local project_path package_id dependency_id entries changelog_path updated_changelog
+
+    while IFS= read -r project_path; do
+        package_id=$(get_project_package_id "$project_path")
+        [ -n "${new_versions[$package_id]}" ] || continue
+
+        entries=""
+        for dependency_id in $(get_project_dependencies "$project_path"); do
+            if [ -n "${new_versions[$dependency_id]}" ]; then
+                entries+="${entries:+\\n}- Updated \`$dependency_id\` from v${previous_versions[$dependency_id]} to v${new_versions[$dependency_id]}."
+            fi
+        done
+
+        changelog_path="$CHANGELOGS_DIRECTORY/$package_id.changelog.md"
+        updated_changelog=$(awk -v version="v${new_versions[$package_id]}" -v tag="v$release_version" -v date="$(date +%F)" \
+            -v entries="$entries" -v placeholder="$NO_UNRELEASED_CHANGES" -v url="$REPOSITORY_URL" '
+            /^## \[Unreleased\]/ { print $0 "\n\n" placeholder "\n\n## [" version "] - " date; next }
+            $0 == placeholder { print "### Changed\n\n" entries; entries = ""; next }
+            entries && /^### Changed/ { print $0 "\n\n" entries; entries = ""; getline; next }
+            entries && /^(### Fixed|## \[v|\[Unreleased\]:)/ { print "### Changed\n\n" entries "\n"; entries = "" }
+            /^\[Unreleased\]:/ { print "[Unreleased]: " url "/compare/" tag "...HEAD\n[" version "]: " url "/releases/tag/" tag; next }
+            { print }
+        ' "$changelog_path")
+        printf '%s\n' "$updated_changelog" > "$changelog_path"
+    done <<< "$(get_all_projects)"
+}
+
 # Main function to process version updates
 update_versions_recursive() {
     echo "=== Determining all version bumps ==="
+
+    preload_all_dependencies
 
     # Get all version bumps first
     local bump_list=$(determine_version_bumps)
@@ -366,36 +407,39 @@ update_versions_recursive() {
             new_version=$(find_available_version "$new_version")
 
             update_version_in_props "$package_id" "$new_version"
+            previous_versions["$package_id"]="$current_version"
+            new_versions["$package_id"]="$new_version"
+            if [ -f "$CHANGELOGS_DIRECTORY/$package_id.changelog.md" ]; then
+                release_version=$(printf '%s\n' "$release_version" "$new_version" | sort -V | tail -n1)
+            fi
         fi
     done <<< "$bump_list"
+
+    update_changelogs
 }
 
 # Parse command line arguments
-if [ $# -lt 1 ] || [ $# -gt 2 ]; then
-    echo "Usage: $0 \"package1:change_type,package2:change_type,...\" [--skip-nuget-check]"
-    echo ""
-    echo "Change types: breaking, feature, fix"
-    echo "Example: $0 \"War3Net.Common:feature,War3Net.IO.Mpq:fix\""
+if [ "$*" == "--skip-nuget-check" ]; then
+    SKIP_NUGET_CHECK=true
+elif [ $# -gt 0 ]; then
+    echo "Usage: $0 [--skip-nuget-check]"
     echo ""
     echo "Options:"
     echo "  --skip-nuget-check  Do not query NuGet.org for already-published versions."
     echo "                      Only use offline; risks assigning a version that was"
     echo "                      already published by another package (breaks release tagging)."
-    echo ""
-    echo "Note: Use actual NuGet package IDs (e.g., War3Net.CSharpLua, not CSharp.lua)"
     exit 1
 fi
 
-DIRECT_UPDATES="$1"
-if [ "${2:-}" == "--skip-nuget-check" ]; then
-    SKIP_NUGET_CHECK=true
-elif [ -n "${2:-}" ]; then
-    echo "Error: Unknown option '$2'"
+DIRECT_UPDATES=$(get_unreleased_updates)
+if [ -z "$DIRECT_UPDATES" ]; then
+    echo "Error: No unreleased changes found in $CHANGELOGS_DIRECTORY"
     exit 1
 fi
 
 echo "=== War3Net Version Update Script ==="
-echo "Processing updates: $DIRECT_UPDATES"
+echo "Processing updates:"
+echo "$DIRECT_UPDATES"
 
 # Process updates recursively
 update_versions_recursive
@@ -403,4 +447,4 @@ update_extension_version
 
 echo ""
 echo "=== Version Update Complete ==="
-echo "All version updates have been applied to Directory.Packages.props and the VS Code extension"
+echo "All version updates have been applied to Directory.Packages.props, the changelogs, and the VS Code extension"
