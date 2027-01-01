@@ -3,8 +3,6 @@ const vscode = require('vscode');
 const ReloadDelayMilliseconds = 200;
 
 class ImagePreviewProvider {
-    static ViewType = 'war3net.blpViewer';
-
     constructor(extensionUri, imageDecoder) {
         this._mediaUri = vscode.Uri.joinPath(extensionUri, 'media');
         this._imageDecoder = imageDecoder;
@@ -128,10 +126,12 @@ async function activate(context) {
         vscode.Uri.joinPath(context.extensionUri, 'wasm', 'wwwroot', '_framework'),
     );
 
+    const viewType = `${context.extension.packageJSON.name}.blpViewer`;
+
     context.subscriptions.push(
         imageDecoder,
         vscode.window.registerCustomEditorProvider(
-            ImagePreviewProvider.ViewType,
+            viewType,
             new ImagePreviewProvider(context.extensionUri, imageDecoder),
             {
                 supportsMultipleEditorsPerDocument: true,
