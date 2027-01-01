@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Fixed
+
+- `MpqArchive.Create` and `MpqArchiveBuilder.SaveTo` now write the correct header size and archive size when the stream has bytes before the archive, such as the 512-byte `HM3W` block of a map. The header size was 32 minus the number of those bytes, and the archive size included them. The `MpqHeader` constructor also sets the correct offsets and archive size for `archiveBeforeTables: false`.
 
 ## [v7.0.0] - 2026-12-22
 
