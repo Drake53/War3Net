@@ -287,7 +287,6 @@ determine_version_bumps() {
 declare -A previous_versions
 declare -A new_versions
 declare -A submodule_versions
-release_version=""
 
 sync_submodule_updates() {
     local project_path package_id version
@@ -321,7 +320,7 @@ get_unreleased_updates() {
 }
 
 update_changelogs() {
-    local project_path package_id dependency_id entries url tag changelog_path updated_changelog
+    local project_path package_id dependency_id entries url changelog_path updated_changelog
 
     while IFS= read -r project_path; do
         package_id=$(get_project_package_id "$project_path")
@@ -335,20 +334,18 @@ update_changelogs() {
         done
 
         url="$REPOSITORY_URL"
-        tag="v$release_version"
         if [[ "$project_path" == submodules/* ]]; then
             url="$SUBMODULE_REPOSITORY_URL"
-            tag="v${new_versions[$package_id]}"
         fi
 
         changelog_path="$CHANGELOGS_DIRECTORY/$package_id.changelog.md"
-        updated_changelog=$(awk -v version="v${new_versions[$package_id]}" -v tag="$tag" -v date="$(date +%F)" \
+        updated_changelog=$(awk -v version="v${new_versions[$package_id]}" -v date="$(date +%F)" \
             -v entries="$entries" -v placeholder="$NO_UNRELEASED_CHANGES" -v url="$url" '
             /^## \[Unreleased\]/ { print $0 "\n\n" placeholder "\n\n## [" version "] - " date; next }
             $0 == placeholder { print "### Changed\n\n" entries; entries = ""; next }
             entries && /^### Changed/ { print $0 "\n\n" entries; entries = ""; getline; next }
             entries && /^(### Fixed|## \[v|\[Unreleased\]:)/ { print "### Changed\n\n" entries "\n"; entries = "" }
-            /^\[Unreleased\]:/ { print "[Unreleased]: " url "/compare/" tag "...HEAD\n[" version "]: " url "/releases/tag/" tag; next }
+            /^\[Unreleased\]:/ { print "[Unreleased]: " url "/compare/" version "...HEAD\n[" version "]: " url "/releases/tag/" version; next }
             { print }
         ' "$changelog_path")
         printf '%s\n' "$updated_changelog" > "$changelog_path"
@@ -386,7 +383,6 @@ update_versions_recursive() {
             update_version_in_props "$package_id" "$new_version"
             previous_versions["$package_id"]="$current_version"
             new_versions["$package_id"]="$new_version"
-            release_version=$(printf '%s\n' "$release_version" "$new_version" | sort -V | tail -n1)
         fi
     done <<< "$bump_list"
 

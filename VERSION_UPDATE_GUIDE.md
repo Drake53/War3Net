@@ -30,8 +30,6 @@ CSharpLua packages are versioned and tagged (`vx.y.z`) in the submodule. The scr
 
 ### Published Version Skipping
 
-GitHub releases are tagged with the highest version published in that release. To keep these tags unique, the script queries NuGet.org and never assigns a version that was previously published by *any* publishable package: after the semver bump, it patch-increments past any taken version. For example, if package A already published 1.0.1, a patch bump of package B from 1.0.0 lands on 1.0.2.
-
-Versions that are only pending in `Directory.Packages.props` (not yet on NuGet.org) are not skipped, so packages bumped before the same release may share a version.
+Every release gets a git tag for each version in that release. When a specific version was already part of an earlier release, it gets skipped. For example, if package A already published 1.0.1, a patch bump of package B from 1.0.0 lands on 1.0.2.
 
 Use `--skip-published-check` to skip the NuGet.org and Visual Studio Marketplace queries (e.g. offline). This risks assigning an already-published version, which breaks release tagging.

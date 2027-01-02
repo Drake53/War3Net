@@ -19,8 +19,17 @@ fi
 RELEASE_VERSION=$(sed 's/-/~/' <<< "$RELEASED_VERSIONS" | sort -V | tail -n1 | sed 's/~/-/')
 RELEASE_TAG="v$RELEASE_VERSION"
 
-if git rev-parse -q --verify "refs/tags/$RELEASE_TAG" >/dev/null; then
-  echo "ERROR: Tag $RELEASE_TAG already exists."
+VERSION_TAGS=$(sed 's/^/v/' <<< "$RELEASED_VERSIONS" | sort -u | paste -sd ' ')
+
+HAS_EXISTING_TAG=false
+for VERSION_TAG in $VERSION_TAGS; do
+  if git rev-parse -q --verify "refs/tags/$VERSION_TAG" >/dev/null; then
+    echo "ERROR: Tag $VERSION_TAG already exists."
+    HAS_EXISTING_TAG=true
+  fi
+done
+
+if [ "$HAS_EXISTING_TAG" = true ]; then
   exit 1
 fi
 
@@ -41,4 +50,6 @@ fi
 } > ./artifacts/release-notes.md
 
 echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
+echo "VERSION_TAGS=$VERSION_TAGS" >> "$GITHUB_ENV"
 echo "Release tag: $RELEASE_TAG"
+echo "Version tags: $VERSION_TAGS"
