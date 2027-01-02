@@ -79,7 +79,18 @@ update_extension_version() {
 }
 
 declare -A published_versions
-SKIP_NUGET_CHECK=false
+SKIP_PUBLISHED_CHECK=false
+
+fetch_published_extension_versions() {
+    local extension_id
+    extension_id=$(jq -r '"\(.publisher).\(.name)"' "$REPO_ROOT/vscode/package.json") || exit 1
+
+    npx --prefix "$REPO_ROOT/vscode" --no-install vsce show "$extension_id" --json | jq -er '.versions[].version' || {
+        echo "Error: Failed to get published versions of '$extension_id' from the Visual Studio Marketplace." >&2
+        echo "Re-run with --skip-published-check to bypass (risk: may assign an already-published version)." >&2
+        exit 1
+    }
+}
 
 fetch_published_versions() {
     local package_id=$1
@@ -88,7 +99,7 @@ fetch_published_versions() {
     local response http_code body
     response=$(curl -sS --max-time 30 --retry 3 -w $'\n%{http_code}' "$url") || {
         echo "Error: Failed to reach NuGet.org for '$package_id' ($url)." >&2
-        echo "Re-run with --skip-nuget-check to bypass (risk: may assign an already-published version)." >&2
+        echo "Re-run with --skip-published-check to bypass (risk: may assign an already-published version)." >&2
         exit 1
     }
     http_code=${response##*$'\n'}
@@ -102,15 +113,15 @@ fetch_published_versions() {
             ;;
         *)
             echo "Error: NuGet.org returned HTTP $http_code for '$package_id' ($url)." >&2
-            echo "Re-run with --skip-nuget-check to bypass (risk: may assign an already-published version)." >&2
+            echo "Re-run with --skip-published-check to bypass (risk: may assign an already-published version)." >&2
             exit 1
             ;;
     esac
 }
 
 load_published_versions() {
-    if [ "$SKIP_NUGET_CHECK" = true ]; then
-        echo "WARNING: Skipping NuGet.org published-version check (--skip-nuget-check)." >&2
+    if [ "$SKIP_PUBLISHED_CHECK" = true ]; then
+        echo "WARNING: Skipping NuGet.org and Visual Studio Marketplace published-version checks (--skip-published-check)." >&2
         return
     fi
 
@@ -134,6 +145,13 @@ load_published_versions() {
         done <<< "$versions"
         echo "  $package_id: $count published version(s)"
     done <<< "$(get_all_projects)"
+
+    echo "=== Fetching published extension versions from the Visual Studio Marketplace ==="
+    versions=$(fetch_published_extension_versions) || exit 1
+    while IFS= read -r v; do
+        published_versions["$v"]=1
+    done <<< "$versions"
+
     echo "  Total distinct taken versions: ${#published_versions[@]}"
 }
 
@@ -378,15 +396,16 @@ update_versions_recursive() {
     update_changelogs
 }
 
-if [ "$*" == "--skip-nuget-check" ]; then
-    SKIP_NUGET_CHECK=true
+if [ "$*" == "--skip-published-check" ]; then
+    SKIP_PUBLISHED_CHECK=true
 elif [ $# -gt 0 ]; then
-    echo "Usage: $0 [--skip-nuget-check]"
+    echo "Usage: $0 [--skip-published-check]"
     echo ""
     echo "Options:"
-    echo "  --skip-nuget-check  Do not query NuGet.org for already-published versions."
-    echo "                      Only use offline; risks assigning a version that was"
-    echo "                      already published by another package (breaks release tagging)."
+    echo "  --skip-published-check  Do not query NuGet.org and the Visual Studio Marketplace for"
+    echo "                          already-published versions. Only use offline; risks assigning"
+    echo "                          a version that was already published by another package or the"
+    echo "                          extension (breaks release tagging)."
     exit 1
 fi
 

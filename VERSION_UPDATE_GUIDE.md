@@ -9,7 +9,7 @@ The `tools/update-versions.sh` script automates the process of updating package 
 Describe your changes under `## [Unreleased]` in `docs/changelogs`, then run:
 
 ```bash
-./tools/update-versions.sh [--skip-nuget-check]
+./tools/update-versions.sh [--skip-published-check]
 ```
 
 ### Version Bumps
@@ -34,4 +34,4 @@ GitHub releases are tagged with the highest version published in that release. T
 
 Versions that are only pending in `Directory.Packages.props` (not yet on NuGet.org) are not skipped, so packages bumped before the same release may share a version.
 
-Use `--skip-nuget-check` to skip the NuGet.org queries (e.g. offline). This risks assigning an already-published version, which breaks release tagging.
+Use `--skip-published-check` to skip the NuGet.org and Visual Studio Marketplace queries (e.g. offline). This risks assigning an already-published version, which breaks release tagging.
