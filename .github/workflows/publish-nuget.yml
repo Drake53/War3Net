@@ -49,12 +49,13 @@ jobs:
       id: extension
       run: bash .github/scripts/check-extension-version.sh
 
+    - name: Restore .NET workloads
+      if: steps.extension.outputs.is_new == 'true'
+      run: dotnet workload restore src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj
+
     - name: Build and package VS Code extension
       if: steps.extension.outputs.is_new == 'true'
-      working-directory: vscode
-      run: |
-        dotnet workload restore ../src/War3Net.Toolkit.Wasm/War3Net.Toolkit.Wasm.csproj
-        npm run package:publish
+      run: npm --prefix vscode run package:publish
 
     - name: Determine release version and notes
       run: bash .github/scripts/prepare-release.sh
@@ -89,5 +90,4 @@ jobs:
 
     - name: Publish extension to the Visual Studio Marketplace
       if: github.ref_name == 'master' && steps.extension.outputs.is_new == 'true'
-      working-directory: vscode
-      run: npx --no-install vsce publish --oidc --packagePath *.vsix
+      run: npx --prefix vscode --no-install vsce publish --oidc --packagePath vscode/*.vsix
