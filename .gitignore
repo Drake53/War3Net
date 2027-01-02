@@ -344,6 +344,7 @@ healthchecksdb
 /tests/*/TestData/WebCache
 
 # VS Code Extension
+/vscode/CHANGELOG.md
 /vscode/LICENSE
 /vscode/war3net-icon.png
 /vscode/wasm/
