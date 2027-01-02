@@ -21,7 +21,7 @@
         /// <summary>
         /// Initializes a new instance of the <see cref="MpqHeader"/> class.
         /// </summary>
-        /// <param name="fileArchiveSize">The length (in bytes) of the file archive.</param>
+        /// <param name="fileArchiveSize">The length (in bytes) of the file archive, including the <paramref name="headerOffset"/> bytes before the header.</param>
         /// <param name="hashTableEntries">The amount of <see cref="MpqHash"/> objects in the <see cref="HashTable"/>.</param>
         /// <param name="blockTableEntries">The amount of <see cref="MpqEntry"/> objects in the <see cref="BlockTable"/>.</param>
         /// <param name="blockSize">The blocksize that the corresponding <see cref="MpqArchive"/> has.</param>
@@ -35,8 +35,8 @@
             if (archiveBeforeTables)
             {
                 // MPQ contents are in order: header, archive, HT, BT
-                DataOffset = Size - headerOffset;
-                ArchiveSize = Size + fileArchiveSize + hashTableSize + blockTableSize;
+                DataOffset = Size;
+                ArchiveSize = Size + fileArchiveSize + hashTableSize + blockTableSize - headerOffset;
                 MpqVersion = 0;
                 BlockSize = blockSize;
                 HashTableOffset = Size + fileArchiveSize - headerOffset;
@@ -47,12 +47,12 @@
             else
             {
                 // MPQ contents are in order: header, HT, BT, archive
-                DataOffset = Size + hashTableSize + blockTableSize - headerOffset;
-                ArchiveSize = Size + fileArchiveSize + hashTableSize + blockTableSize;
+                DataOffset = Size + hashTableSize + blockTableSize;
+                ArchiveSize = Size + fileArchiveSize + hashTableSize + blockTableSize - headerOffset;
                 MpqVersion = 0;
                 BlockSize = blockSize;
-                HashTableOffset = Size - headerOffset;
-                BlockTableOffset = Size + hashTableSize - headerOffset;
+                HashTableOffset = Size;
+                BlockTableOffset = Size + hashTableSize;
                 HashTableSize = hashTableEntries;
                 BlockTableSize = blockTableEntries;
             }

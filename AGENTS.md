@@ -19,3 +19,4 @@ War3Net is the .NET toolkit for Warcraft III modding (MPQ, BLP, JASS, war3map fi
 
 - Using directives live in each project's `GlobalUsings.cs`, not in individual files.
 - Contributions should be small and atomic: do not mix bug fixes, features, and refactoring in one change.
+- Document changes in `docs/changelogs/`; `vscode/CHANGELOG.md` is gitignored.

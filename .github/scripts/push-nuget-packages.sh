@@ -1,9 +1,6 @@
 #!/bin/bash
 set -e
 
-# Script to push NuGet packages to NuGet.org
-# Usage: ./push-nuget-packages.sh [--mock]
-
 MOCK_MODE=false
 [[ "$1" == "--mock" ]] && MOCK_MODE=true
 
@@ -52,7 +49,6 @@ echo "Successfully uploaded: $UPLOADED_COUNT packages"
 echo "Conflicts (409): $CONFLICT_COUNT packages"
 echo "Failed uploads: $FAILED_COUNT packages"
 
-# Fail if any errors were encountered
 TOTAL_FAILED=$((FAILED_COUNT + CONFLICT_COUNT))
 
 if [ $TOTAL_FAILED -gt 0 ]; then

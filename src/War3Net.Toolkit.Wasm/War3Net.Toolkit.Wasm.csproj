@@ -28,6 +28,7 @@
 
   <Target Name="CopyExtensionFiles" AfterTargets="Publish">
     <Copy SourceFiles="..\..\assets\images\war3net-icon.png;..\..\LICENSE" DestinationFolder="..\..\vscode" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="..\..\docs\changelogs\War3Net.Toolkit.Wasm.changelog.md" DestinationFiles="..\..\vscode\CHANGELOG.md" SkipUnchangedFiles="true" />
   </Target>
 
 </Project>

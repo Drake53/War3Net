@@ -1,7 +1,9 @@
+import { encodePng } from './png.js';
 import { getNextZoomLevel, getPreviousZoomLevel, getZoomedScrollOffset, MaximumZoom, MinimumZoom } from './zoom.js';
 
 const MaximumWheelDelta = 25;
 const PinchDeltaScale = 100;
+const FocusTimeoutMilliseconds = 1000;
 
 const vscode = acquireVsCodeApi();
 
@@ -74,7 +76,7 @@ function zoomAt(event, factor) {
     zoomTo(zoom, { x: event.clientX - left, y: event.clientY - top });
 }
 
-function draw() {
+function getVisibleImage() {
     const { width, height, pixels } = image.levels[state.level];
     const visiblePixels = new Uint8ClampedArray(pixels);
     if (!state.showAlpha) {
@@ -83,9 +85,37 @@ function draw() {
         }
     }
 
+    return { width, height, pixels: visiblePixels };
+}
+
+function draw() {
+    const { width, height, pixels } = getVisibleImage();
+
     canvas.width = width;
     canvas.height = height;
-    canvas.getContext('2d').putImageData(new ImageData(visiblePixels, width, height), 0, 0);
+    canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
+}
+
+async function copyImage() {
+    if (!document.hasFocus()) {
+        const focusedOrTimedOut = new Promise(resolve => {
+            window.addEventListener('focus', resolve, { once: true });
+            setTimeout(resolve, FocusTimeoutMilliseconds);
+        });
+        window.focus();
+        await focusedOrTimedOut;
+    }
+
+    try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': encodePng(getVisibleImage()) })]);
+    } catch (error) {
+        vscode.postMessage({ type: 'copyFailed', errorMessage: error.message });
+    }
+}
+
+async function saveImage() {
+    const png = await encodePng(getVisibleImage());
+    vscode.postMessage({ type: 'saveImage', pngBytes: new Uint8Array(await png.arrayBuffer()) });
 }
 
 function getLevelText(decodedLevel, level) {
@@ -172,7 +202,7 @@ function showError(errorMessage) {
 
 function requestImage() {
     latestFileId++;
-    vscode.postMessage({ fileId: latestFileId, preferredLevel: state.level });
+    vscode.postMessage({ type: 'requestImage', fileId: latestFileId, preferredLevel: state.level });
 }
 
 function handleDecoderMessage({ type, info, level, result, errorMessage }) {
@@ -261,10 +291,22 @@ window.addEventListener('resize', () => {
 });
 
 window.addEventListener('message', ({ data }) => {
-    if (data.type === 'fileChanged') {
-        requestImage();
-    } else if (data.fileId === latestFileId) {
-        handleDecoderMessage(data);
+    switch (data.type) {
+        case 'fileChanged':
+            requestImage();
+            break;
+        case 'copyImage':
+            copyImage();
+            break;
+        case 'saveImage':
+            saveImage();
+            break;
+        default:
+            if (data.fileId === latestFileId) {
+                handleDecoderMessage(data);
+            }
+
+            break;
     }
 });
 

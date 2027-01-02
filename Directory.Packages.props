@@ -51,5 +51,6 @@
 		<PackageVersion Include="War3Net.IO.Slk" Version="7.0.0" />
 		<PackageVersion Include="War3Net.Modeling" Version="0.1.0" />
 		<PackageVersion Include="War3Net.Modeling.Mdx" Version="0.1.0" />
+		<PackageVersion Include="War3Net.Toolkit.Wasm" Version="7.0.0" />
 	</ItemGroup>
 </Project>

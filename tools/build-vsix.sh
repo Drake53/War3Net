@@ -5,7 +5,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 cd "$REPO_ROOT/vscode"
 
-PACKAGE_FILE="war3net-$(node -p "require('./package.json').version").vsix"
+PACKAGE_FILE="$REPO_ROOT/artifacts/war3net-dev.vsix"
 
 npm run package:local -- --out "$PACKAGE_FILE"
 
