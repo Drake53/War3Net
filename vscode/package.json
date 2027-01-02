@@ -33,6 +33,40 @@
     "virtualWorkspaces": true
   },
   "contributes": {
+    "commands": [
+      {
+        "command": "war3net.blpViewer.copyImage",
+        "title": "Copy Image"
+      },
+      {
+        "command": "war3net.blpViewer.saveImageAs",
+        "title": "Save Image As..."
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "war3net.blpViewer.copyImage",
+          "when": "false"
+        },
+        {
+          "command": "war3net.blpViewer.saveImageAs",
+          "when": "false"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "war3net.blpViewer.copyImage",
+          "when": "webviewId == 'war3net.blpViewer' && webviewSection == 'image'",
+          "group": "image@1"
+        },
+        {
+          "command": "war3net.blpViewer.saveImageAs",
+          "when": "webviewId == 'war3net.blpViewer' && webviewSection == 'image'",
+          "group": "image@2"
+        }
+      ]
+    },
     "customEditors": [
       {
         "viewType": "war3net.blpViewer",

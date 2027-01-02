@@ -7,6 +7,7 @@ View Warcraft III file formats in VS Code, on desktop and web. Files are decoded
 ### BLP Viewer
 
 - Preview BLP1 and BLP2 textures, including mipmaps.
+- Copy images to the clipboard, or save them as .png files.
 
 ### Planned
 

@@ -11,14 +11,16 @@ function createDevManifest(manifestText) {
     const devName = `${name}-dev`;
     const manifest = JSON.parse(manifestText.replaceAll(`${name}.`, `${devName}.`));
     const { customEditors } = manifest.contributes;
+    const editorAssociations = Object.fromEntries(
+        customEditors.flatMap(({ viewType, selector }) => selector.map(({ filenamePattern }) => [filenamePattern, viewType])),
+    );
 
     manifest.name = devName;
     manifest.version += '-dev';
     manifest.displayName += ' (Dev)';
     manifest.contributes.configurationDefaults = {
-        'workbench.editorAssociations': Object.fromEntries(
-            customEditors.flatMap(({ viewType, selector }) => selector.map(({ filenamePattern }) => [filenamePattern, viewType])),
-        ),
+        'workbench.editorAssociations': editorAssociations,
+        'workbench.diffEditorAssociations': editorAssociations,
     };
 
     return manifest;

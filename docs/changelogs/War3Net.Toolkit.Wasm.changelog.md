@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Added
+
+- Copy images to the clipboard, or save them as .png files, from the context menu of the BLP Viewer.
 
 ## [v7.0.0] - 2026-12-22
 

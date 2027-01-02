@@ -6,6 +6,18 @@ class ImagePreviewProvider {
     constructor(extensionUri, imageDecoder) {
         this._mediaUri = vscode.Uri.joinPath(extensionUri, 'media');
         this._imageDecoder = imageDecoder;
+        this._webviewPanels = new Map();
+        this._lastPreviewId = 0;
+    }
+
+    copyImage(previewId) {
+        const webviewPanel = this._webviewPanels.get(previewId);
+        webviewPanel.reveal();
+        webviewPanel.webview.postMessage({ type: 'copyImage' });
+    }
+
+    saveImage(previewId) {
+        this._webviewPanels.get(previewId).webview.postMessage({ type: 'saveImage' });
     }
 
     openCustomDocument(uri) {
@@ -16,6 +28,8 @@ class ImagePreviewProvider {
         const { webview } = webviewPanel;
         const { uri } = document;
         const extension = uri.path.slice(uri.path.lastIndexOf('.'));
+        const previewId = ++this._lastPreviewId;
+        this._webviewPanels.set(previewId, webviewPanel);
 
         const readFile = async () => {
             try {
@@ -46,6 +60,39 @@ class ImagePreviewProvider {
             }
         };
 
+        const savePng = async pngBytes => {
+            const isReadOnly = vscode.workspace.fs.isWritableFileSystem(uri.scheme) === false;
+            const authority = uri.scheme === 'git' ? uri.authority : '';
+            const baseUri = isReadOnly ? vscode.Uri.from({ scheme: 'file', authority, path: uri.path }) : uri;
+            const targetUri = await vscode.window.showSaveDialog({
+                defaultUri: baseUri.with({ path: `${uri.path.slice(0, -extension.length)}.png` }),
+                filters: { 'PNG Image': ['png'] },
+            });
+            if (!targetUri) {
+                return;
+            }
+
+            try {
+                await vscode.workspace.fs.writeFile(targetUri, pngBytes);
+            } catch (error) {
+                vscode.window.showErrorMessage(`Unable to save the image: ${error.message}`);
+            }
+        };
+
+        const handleMessage = message => {
+            switch (message.type) {
+                case 'requestImage':
+                    sendImage(message);
+                    break;
+                case 'saveImage':
+                    savePng(message.pngBytes);
+                    break;
+                case 'copyFailed':
+                    vscode.window.showErrorMessage(`Unable to copy the image: ${message.errorMessage}`);
+                    break;
+            }
+        };
+
         const reload = () => {
             filePromise = readFile();
             webview.postMessage({ type: 'fileChanged' });
@@ -65,6 +112,7 @@ class ImagePreviewProvider {
         watcher.onDidChange(reloadWhenChanged);
         watcher.onDidCreate(reloadWhenChanged);
         webviewPanel.onDidDispose(() => {
+            this._webviewPanels.delete(previewId);
             abortController.abort();
             clearTimeout(reloadTimer);
             watcher.dispose();
@@ -74,11 +122,13 @@ class ImagePreviewProvider {
             enableScripts: true,
             localResourceRoots: [this._mediaUri],
         };
-        webview.onDidReceiveMessage(sendImage);
-        webview.html = this._getHtml(webview);
+        webview.onDidReceiveMessage(handleMessage);
+        webview.html = this._getHtml(webview, previewId);
     }
 
-    _getHtml(webview) {
+    _getHtml(webview, previewId) {
+        const bodyContext = JSON.stringify({ preventDefaultContextMenuItems: true });
+        const imageContext = JSON.stringify({ webviewSection: 'image', previewId });
         const scriptUri = webview.asWebviewUri(vscode.Uri.joinPath(this._mediaUri, 'imagePreview.js'));
         const styleUri = webview.asWebviewUri(vscode.Uri.joinPath(this._mediaUri, 'imagePreview.css'));
         const contentSecurityPolicy = [
@@ -95,7 +145,7 @@ class ImagePreviewProvider {
     <link rel="stylesheet" href="${styleUri}">
     <title>BLP Viewer</title>
 </head>
-<body>
+<body data-vscode-context='${bodyContext}'>
     <div id="toolbar" hidden>
         <div id="level">
             <span id="level-label">Mipmap</span>
@@ -112,7 +162,7 @@ class ImagePreviewProvider {
         <span id="details"></span>
     </div>
     <div id="error" role="alert" hidden></div>
-    <div id="viewport" hidden><canvas id="canvas"></canvas></div>
+    <div id="viewport" tabindex="0" data-vscode-context='${imageContext}' hidden><canvas id="canvas"></canvas></div>
     <script type="module" src="${scriptUri}"></script>
 </body>
 </html>`;
@@ -126,13 +176,16 @@ async function activate(context) {
         vscode.Uri.joinPath(context.extensionUri, 'wasm', 'wwwroot', '_framework'),
     );
 
+    const imagePreviewProvider = new ImagePreviewProvider(context.extensionUri, imageDecoder);
     const viewType = `${context.extension.packageJSON.name}.blpViewer`;
 
     context.subscriptions.push(
         imageDecoder,
+        vscode.commands.registerCommand(`${viewType}.copyImage`, ({ previewId }) => imagePreviewProvider.copyImage(previewId)),
+        vscode.commands.registerCommand(`${viewType}.saveImageAs`, ({ previewId }) => imagePreviewProvider.saveImage(previewId)),
         vscode.window.registerCustomEditorProvider(
             viewType,
-            new ImagePreviewProvider(context.extensionUri, imageDecoder),
+            imagePreviewProvider,
             {
                 supportsMultipleEditorsPerDocument: true,
                 webviewOptions: { retainContextWhenHidden: true },
