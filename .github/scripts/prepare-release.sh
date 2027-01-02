@@ -10,11 +10,13 @@ fi
 echo "=== Release manifest ==="
 cat "$MANIFEST"
 
+RELEASED_VERSIONS=$(awk '$3 != "submodule" {print $2}' "$MANIFEST")
 if [ "$EXTENSION_IS_NEW" = true ]; then
   EXTENSION_VERSION=$(jq -r '.version' vscode/package.json)
+  RELEASED_VERSIONS+=$'\n'"$EXTENSION_VERSION"
 fi
 
-RELEASE_VERSION=$(awk '$3 != "submodule" {print $2}' "$MANIFEST" | sed 's/-/~/' | sort -V | tail -n1 | sed 's/~/-/')
+RELEASE_VERSION=$(sed 's/-/~/' <<< "$RELEASED_VERSIONS" | sort -V | tail -n1 | sed 's/~/-/')
 RELEASE_TAG="v$RELEASE_VERSION"
 
 if git rev-parse -q --verify "refs/tags/$RELEASE_TAG" >/dev/null; then

@@ -386,12 +386,9 @@ update_versions_recursive() {
             update_version_in_props "$package_id" "$new_version"
             previous_versions["$package_id"]="$current_version"
             new_versions["$package_id"]="$new_version"
-            if [ "$package_id" != "$EXTENSION_PACKAGE_ID" ]; then
-                release_version=$(printf '%s\n' "$release_version" "$new_version" | sort -V | tail -n1)
-            fi
+            release_version=$(printf '%s\n' "$release_version" "$new_version" | sort -V | tail -n1)
         fi
     done <<< "$bump_list"
-    release_version="${release_version:-${new_versions[$EXTENSION_PACKAGE_ID]}}"
 
     update_changelogs
 }
