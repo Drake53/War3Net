@@ -247,88 +247,49 @@ get_versioned_projects() {
     echo "$EXTENSION_PROJECT_PATH"
 }
 
-# Find projects that depend on a given project
-get_dependent_projects() {
-    local target_project=$1
-    local dependents=""
-
-    local projects=$(get_versioned_projects)
-    while IFS= read -r project_path; do
-        if [ -n "$project_path" ]; then
-            local deps=$(get_project_dependencies "$project_path")
-            if [[ " $deps " == *" $target_project "* ]]; then
-                local package_id=$(get_project_package_id "$project_path")
-                if [ -n "$package_id" ] && [[ "$package_id" == War3Net* ]]; then
-                    dependents="$dependents$package_id;"
-                fi
-            fi
-        fi
-    done <<< "$projects"
-
-    echo "$dependents"
-}
-
-# Determine version bumps for all affected projects
+# Determine version bumps for all affected projects in dependency order
 determine_version_bumps() {
     declare -A version_bumps
     declare -A processed
-    local updates_made=true
-    local max_iterations=10
-    local iteration=0
+    local package_id change_type dependency_id project_path dependencies
+    local remaining_projects still_remaining
 
-    local package_id change_type
     while IFS=':' read -r package_id change_type; do
         version_bumps["$package_id"]="$change_type"
     done <<< "$DIRECT_UPDATES"
 
-    # Determine cascading version bumps
-    while [ "$updates_made" = true ] && [ $iteration -lt $max_iterations ]; do
-        updates_made=false
-        iteration=$((iteration + 1))
+    mapfile -t remaining_projects <<< "$(get_versioned_projects)"
 
-        echo "=== Determining cascading updates - Iteration $iteration ===" >&2
+    while [ ${#remaining_projects[@]} -gt 0 ]; do
+        still_remaining=()
 
-        # Process each project with a version bump
-        for project in "${!version_bumps[@]}"; do
-            if [ -z "${processed[$project]}" ]; then
-                processed["$project"]=true
+        for project_path in "${remaining_projects[@]}"; do
+            dependencies=$(get_project_dependencies "$project_path")
+            for dependency_id in $dependencies; do
+                if [ -z "${processed[$dependency_id]}" ]; then
+                    still_remaining+=("$project_path")
+                    continue 2
+                fi
+            done
 
-                # Find projects that depend on this one and update their version bumps
-                local dependents=$(get_dependent_projects "$project")
-                while IFS= read -r dependent; do
-                    if [ -n "$dependent" ]; then
-                        local current_bump="${version_bumps[$dependent]}"
-                        local required_bump="${version_bumps[$project]}"
-
-                        # Determine the more significant bump type
-                        local new_bump=""
-                        if [ -z "$current_bump" ]; then
-                            new_bump="$required_bump"
-                        else
-                            case "$current_bump:$required_bump" in
-                                "fix:feature"|"fix:breaking"|"feature:breaking")
-                                    new_bump="$required_bump"
-                                    ;;
-                                *)
-                                    new_bump="$current_bump"
-                                    ;;
-                            esac
-                        fi
-
-                        if [ "$new_bump" != "$current_bump" ]; then
-                            version_bumps["$dependent"]="$new_bump"
-                            updates_made=true
-                            echo "  → $dependent needs $new_bump update due to $project" >&2
-                        fi
-                    fi
-                done <<< "$(echo "$dependents" | tr ';' '\n')"
-            fi
+            package_id=$(get_project_package_id "$project_path")
+            for dependency_id in $dependencies; do
+                case "${version_bumps[$package_id]}:${version_bumps[$dependency_id]}" in
+                    ":"?*|"fix:feature"|"fix:breaking"|"feature:breaking")
+                        version_bumps["$package_id"]="${version_bumps[$dependency_id]}"
+                        echo "  → $package_id needs ${version_bumps[$package_id]} update due to $dependency_id" >&2
+                        ;;
+                esac
+            done
+            processed["$package_id"]=true
         done
-    done
 
-    if [ $iteration -eq $max_iterations ]; then
-        echo "Warning: Maximum iterations reached while determining version bumps." >&2
-    fi
+        if [ ${#still_remaining[@]} -eq ${#remaining_projects[@]} ]; then
+            echo "Error: Circular dependency detected or unable to resolve dependencies: ${still_remaining[*]}" >&2
+            exit 1
+        fi
+        remaining_projects=("${still_remaining[@]}")
+    done
 
     # Return the associative array by printing it
     for project in "${!version_bumps[@]}"; do
@@ -414,7 +375,8 @@ update_versions_recursive() {
     preload_all_dependencies
 
     # Get all version bumps first
-    local bump_list=$(determine_version_bumps)
+    local bump_list
+    bump_list=$(determine_version_bumps)
 
     echo ""
     load_published_versions
