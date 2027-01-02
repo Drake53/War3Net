@@ -146,7 +146,12 @@ while [ -n "$REMAINING_PROJECTS" ] && [ $ITERATION -lt $MAX_ITERATIONS ]; do
     if [ "$SHOULD_BUILD" = true ]; then
       PROJECTS_TO_PACK="${PROJECTS_TO_PACK}${project};"
       if [ "$SKIP_VERSION_CHECK" = false ]; then
-        echo "$PACKAGE_ID $VERSION" >> "$RELEASE_MANIFEST"
+        if [[ "$project" == *submodules/* ]]; then
+          PACKAGE_SOURCE=submodule
+        else
+          PACKAGE_SOURCE=repository
+        fi
+        echo "$PACKAGE_ID $VERSION $PACKAGE_SOURCE" >> "$RELEASE_MANIFEST"
       fi
     fi
 

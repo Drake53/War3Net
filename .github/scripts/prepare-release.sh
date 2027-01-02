@@ -14,7 +14,7 @@ if [ "$EXTENSION_IS_NEW" = true ]; then
   EXTENSION_VERSION=$(jq -r '.version' vscode/package.json)
 fi
 
-RELEASE_VERSION=$(awk '{print $2}' "$MANIFEST" | sed 's/-/~/' | sort -V | tail -n1 | sed 's/~/-/')
+RELEASE_VERSION=$(awk '$3 != "submodule" {print $2}' "$MANIFEST" | sed 's/-/~/' | sort -V | tail -n1 | sed 's/~/-/')
 RELEASE_TAG="v$RELEASE_VERSION"
 
 if git rev-parse -q --verify "refs/tags/$RELEASE_TAG" >/dev/null; then
@@ -28,7 +28,7 @@ fi
 {
   echo "## Packages published in this release"
   echo ""
-  sort "$MANIFEST" | while read -r id ver; do
+  sort "$MANIFEST" | while read -r id ver source; do
     echo "- [$id $ver](https://www.nuget.org/packages/$id/$ver)"
   done
   if [ "$EXTENSION_IS_NEW" = true ]; then
