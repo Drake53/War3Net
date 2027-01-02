@@ -10,8 +10,6 @@ fi
 echo "=== Release manifest ==="
 cat "$MANIFEST"
 
-# Tag with the highest version being published. Mapping '-' to '~' makes
-# sort -V order semver prereleases below their release (6.1.0-rc.1 < 6.1.0).
 RELEASE_VERSION=$(awk '{print $2}' "$MANIFEST" | sed 's/-/~/' | sort -V | tail -n1 | sed 's/~/-/')
 RELEASE_TAG="v$RELEASE_VERSION"
 
