@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Copy images to the clipboard, or save them as .png files, from the context menu of the BLP Viewer.
+- Added icons for .blp files.
 
 ## [v7.0.0] - 2026-12-22
 

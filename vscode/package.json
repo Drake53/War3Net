@@ -67,6 +67,21 @@
         }
       ]
     },
+    "languages": [
+      {
+        "id": "blp",
+        "aliases": [
+          "BLP Texture"
+        ],
+        "extensions": [
+          ".blp"
+        ],
+        "icon": {
+          "light": "./vendor/seti-ui/light/image.svg",
+          "dark": "./vendor/seti-ui/dark/image.svg"
+        }
+      }
+    ],
     "customEditors": [
       {
         "viewType": "war3net.blpViewer",
