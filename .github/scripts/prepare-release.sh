@@ -10,6 +10,10 @@ fi
 echo "=== Release manifest ==="
 cat "$MANIFEST"
 
+if [ "$EXTENSION_IS_NEW" = true ]; then
+  EXTENSION_VERSION=$(jq -r '.version' vscode/package.json)
+fi
+
 RELEASE_VERSION=$(awk '{print $2}' "$MANIFEST" | sed 's/-/~/' | sort -V | tail -n1 | sed 's/~/-/')
 RELEASE_TAG="v$RELEASE_VERSION"
 
@@ -27,6 +31,14 @@ fi
   sort "$MANIFEST" | while read -r id ver; do
     echo "- [$id $ver](https://www.nuget.org/packages/$id/$ver)"
   done
+  if [ "$EXTENSION_IS_NEW" = true ]; then
+    EXTENSION_ID=$(jq -r '"\(.publisher).\(.name)"' vscode/package.json)
+    EXTENSION_DISPLAY_NAME=$(jq -r '.displayName' vscode/package.json)
+    echo ""
+    echo "## VS Code extension published in this release"
+    echo ""
+    echo "- [$EXTENSION_DISPLAY_NAME $EXTENSION_VERSION](https://marketplace.visualstudio.com/items?itemName=$EXTENSION_ID)"
+  fi
 } > ./artifacts/release-notes.md
 
 echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"

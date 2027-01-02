@@ -59,6 +59,8 @@ jobs:
 
     - name: Determine release version and notes
       run: bash .github/scripts/prepare-release.sh
+      env:
+        EXTENSION_IS_NEW: ${{ steps.extension.outputs.is_new }}
 
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v3.0.0
